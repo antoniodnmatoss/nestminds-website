@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// NOTA: atualizar `site` para https://nestminds.pt quando o domínio ativar.
+// Domínio ativo desde 18 dez 2026 (nestminds.pt live via Vercel).
 export default defineConfig({
-  site: 'https://nestminds-website.vercel.app',
+  site: 'https://nestminds.pt',
   i18n: {
     defaultLocale: 'pt',
     locales: ['pt', 'en', 'es'],
