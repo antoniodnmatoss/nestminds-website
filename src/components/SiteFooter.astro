@@ -1,0 +1,28 @@
+---
+// Rodapé comum. Entidade PsiNest, Lda. Sem dados inventados (NIF, registos,
+// telefone, email e políticas só quando validados).
+import { settings } from '../data/settings';
+interface Props { lang?: string; suffix?: string }
+const { lang = 'pt', suffix } = Astro.props;
+const en = lang === 'en';
+const year = new Date().getFullYear();
+const tagline = en
+  ? 'Psychology, neurodevelopment and wellbeing. A PsiNest, Lda brand.'
+  : 'Psicologia, neurodesenvolvimento e bem-estar. Uma marca PsiNest, Lda.';
+const privacy = en ? 'Privacy policy (to be confirmed)' : 'Política de privacidade (a validar)';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="/nestminds-symbol.png" alt="" width="34" height="34" />
+        <span class="wordmark"><span class="wm-nest">nest</span><span class="wm-minds">minds</span>{suffix && <span class="wm-suffix">{suffix}</span>}</span>
+      </div>
+      <p>{tagline}</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {settings.legalEntity}</span>
+      <span>{privacy}</span>
+    </div>
+  </div>
+</footer>

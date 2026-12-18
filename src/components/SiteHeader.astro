@@ -1,0 +1,45 @@
+---
+// Cabeçalho reutilizável. Logótipo + navegação própria por vertente.
+// `suffix` distingue Corporate / International no wordmark.
+import type { NavItem } from '../content/v1';
+interface Props { nav: NavItem[]; suffix?: string; homeHref?: string }
+const { nav, suffix, homeHref = '/' } = Astro.props;
+---
+<header class="site-header">
+  <nav class="nav" aria-label="Nest Minds">
+    <a class="nav-logo" href={homeHref}>
+      <img src="/nestminds-symbol.png" alt="" width="40" height="40" />
+      <span class="wordmark"><span class="wm-nest">nest</span><span class="wm-minds">minds</span>{suffix && <span class="wm-suffix">{suffix}</span>}</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navlinks">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={item.newTab ? '_blank' : undefined}
+              rel={item.newTab ? 'noopener' : undefined}
+            >{item.label}{item.newTab && <span class="nav-ext" aria-hidden="true">↗</span>}</a>
+          </li>
+        ))}
+      </ul>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.getElementById('navlinks');
+  toggle?.addEventListener('click', () => {
+    const open = links?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links?.querySelectorAll('a[href^="#"]').forEach((a) =>
+    a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>

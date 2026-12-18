@@ -109,6 +109,9 @@ section { padding: 72px 0; }
 .nav-logo .wordmark { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; }
 .nav-logo .wordmark .wm-nest { color: var(--color-sage-dark); }
 .nav-logo .wordmark .wm-minds { color: var(--color-terracotta); }
+.wordmark .wm-suffix { margin-left: 10px; font-weight: 500; color: var(--color-charcoal-muted); }
+.nav-ext { font-size: 0.72em; margin-left: 3px; vertical-align: 1px; opacity: 0.7; }
+.req { color: var(--color-terracotta-dark); }
 .nav-links { display: none; list-style: none; gap: 22px; margin: 0; padding: 0; align-items: center; }
 .nav-links a {
   text-decoration: none; color: var(--color-charcoal); font-weight: 500; font-size: 0.9rem;
