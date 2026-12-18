@@ -13,9 +13,7 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
-  // A raiz encaminha para PT (língua base).
-  redirects: {
-    '/': '/pt/',
-  },
+  // Modo placeholder: a raiz é a página única "em construção" (src/pages/index.astro).
+  // As homepages por idioma reencaminham para a raiz (redirect feito em cada page).
   integrations: [sitemap()],
 });
