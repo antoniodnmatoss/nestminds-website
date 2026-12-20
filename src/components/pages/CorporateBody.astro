@@ -31,7 +31,7 @@ const policyHref = localePath('privacidade', lang);
     </section>
 
     <div class="container">
-      <img class="page-banner" src="/corporate-formacao.webp" width="1536" height="1024" loading="lazy"
+      <img class="page-banner" src="/corporate-formacao.webp" width="1536" height="1024" loading="lazy" style="object-position:center top"
            alt={L(T('Formação e workshops para equipas', 'Training and workshops for teams', 'Formación y talleres para equipos'))} />
     </div>
 
@@ -83,8 +83,7 @@ const policyHref = localePath('privacidade', lang);
           <h2>{L(c.contacto.title)}</h2>
           <p>{L(c.contacto.text)}</p>
         </div>
-        <ContactForm origin="corporate" lang={lang} submit={c.contacto.submit} fields={c.contacto.fields}
-                     note={common.privacyNote} policyHref={policyHref} policyLabel={common.policyLinkText} />
+        <ContactForm origin="corporate" lang={lang} submit={c.contacto.submit} fields={c.contacto.fields} />
       </div>
     </section>
 
