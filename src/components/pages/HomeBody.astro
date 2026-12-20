@@ -38,9 +38,9 @@ const policyHref = localePath('privacidade', lang);
             <a class="btn btn-secondary" href={c.hero.ctaSecondary.href}>{L(c.hero.ctaSecondary.label)}</a>
           </div>
         </div>
-        <div class="hero-visual office">
-          <img class="office-photo" src="/gabinete.jpg" srcset="/gabinete-700.jpg 700w, /gabinete.jpg 1100w"
-               sizes="(min-width:900px) 46vw, 100vw" width="1100" height="825" alt={officeAlt} fetchpriority="high" />
+        <div class="hero-visual has-photo tall">
+          <img class="photo" src="/nest-and-spaces.jpg" width="675" height="900" fetchpriority="high"
+               alt={L(T('Peluches nas cores da nestminds', 'Plush toys in the nestminds colours', 'Peluches en los colores de nestminds'))} />
         </div>
       </div>
     </section>
@@ -75,16 +75,18 @@ const policyHref = localePath('privacidade', lang);
     <!-- 3. SOBRE NÓS -->
     <section id="sobre" class="section-alt">
       <div class="container">
+        <div class="section-head"><h2>{L(c.sobre.title)}</h2></div>
         <div class="founder-layout">
           <div class="founder-media">
             <img class="founder-photo" src="/founder.jpg" width="600" height="600"
                  alt={L(T('Inês Matos, fundadora da nestminds', 'Inês Matos, founder of nestminds', 'Inês Matos, fundadora de nestminds'))} />
-            <p class="founder-caption">{L(c.sobre.founder.caption)}</p>
-            <a class="founder-linkedin" href={c.sobre.founder.linkedin} target="_blank" rel="noopener">{L(c.sobre.founder.linkedinLabel)} ↗</a>
+            <p class="founder-caption">
+              {L(c.sobre.founder.captionPrefix)}<a href={c.sobre.founder.linkedin} target="_blank" rel="noopener">{c.sobre.founder.name}</a>{L(c.sobre.founder.captionSuffix)}
+            </p>
           </div>
           <div class="founder-copy">
-            <h2>{L(c.sobre.title)}</h2>
             {c.sobre.paras.map((p) => <p>{L(p)}</p>)}
+            <p class="founder-manifesto">{L(c.sobre.manifesto)}</p>
           </div>
         </div>
       </div>
@@ -138,9 +140,8 @@ const policyHref = localePath('privacidade', lang);
 </script>
 
 <style>
-  /* Abertura */
-  .hero-visual.office { background: none; border: 0; min-height: 0; padding: 0; }
-  .office-photo { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+  /* Abertura — foto (coelhos) a preencher a caixa */
+  .hero-visual img.photo { object-position: center 42%; }
 
   /* Áreas de apoio */
   .card-featured { border-color: var(--color-terracotta); box-shadow: inset 0 3px 0 var(--color-terracotta); }
@@ -151,8 +152,14 @@ const policyHref = localePath('privacidade', lang);
   .founder-layout { display: grid; gap: 36px; grid-template-columns: 1fr; align-items: start; }
   .founder-media { width: 100%; max-width: 280px; margin: 0 auto; text-align: center; }
   .founder-photo { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  .founder-caption { font-family: var(--font-heading); font-weight: 600; color: var(--color-charcoal); font-size: 1.05rem; margin: 14px 0 4px; }
-  .founder-linkedin { color: var(--color-sage-dark); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+  .founder-caption { font-family: var(--font-heading); font-weight: 600; color: var(--color-charcoal); font-size: 1.05rem; margin: 14px 0 0; }
+  .founder-caption a { color: var(--color-sage-dark); text-decoration: underline; }
+  .founder-manifesto {
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-border);
+    font-family: var(--font-heading); font-weight: 500;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.32;
+    color: var(--color-terracotta-dark); text-align: center;
+  }
 
   /* Preço + contactos */
   .price-line {

@@ -83,25 +83,41 @@ export const home = {
     ctaSecondary: { label: T('Ver áreas de apoio', 'Explore our services', 'Ver áreas de apoyo'), href: '#especialidades' },
   },
   sobre: {
-    // Título centrado na fundadora (item 13–15 da revisão). navTitle = rótulo do menu.
-    title: T('Uma equipa fundada por Inês Matos', 'A team founded by Inês Matos', 'Un equipo fundado por Inês Matos'),
-    navTitle: T('Sobre nós', 'About us', 'Sobre nosotros'),
+    title: T('Sobre nós', 'About us', 'Sobre nosotros'),
     paras: [
       T(
-        'A nestminds nasceu do trabalho da Inês com pessoas neurodivergentes e da vontade de reunir psicólogos com experiências diferentes.',
-        'Inês’s work with neurodivergent people inspired her to bring together psychologists with different backgrounds and create nestminds.',
-        'Nestminds nació de la experiencia de Inês con personas neurodivergentes y de su deseo de reunir a profesionales de la psicología con distintas trayectorias.',
+        'A nestminds nasceu da vontade de construir um projeto de psicologia que reconhece e valoriza a diversidade humana, respeitando as diferentes formas de pensar, sentir, comunicar e experienciar o mundo.',
+        'Nestminds was born from the wish to build a psychology project that recognises and values human diversity, respecting the different ways of thinking, feeling, communicating and experiencing the world.',
+        'Nestminds nació de la voluntad de construir un proyecto de psicología que reconoce y valora la diversidad humana, respetando las diferentes formas de pensar, sentir, comunicar y experimentar el mundo.',
       ),
       T(
-        'Há quem nos procure porque se sente sobrecarregado, porque uma relação mudou ou porque quer compreender melhor a forma como pensa e aprende. Começamos por ouvir o que se passa no teu dia a dia e o que gostarias que mudasse.',
-        'You might feel overwhelmed, be going through a change in a relationship or want to understand how you think and learn. We start by listening to what everyday life is like for you and what you’d like to change.',
-        'Quizá te sientas desbordado, estés viviendo un cambio en una relación o quieras entender mejor cómo piensas y aprendes. Empezamos por escuchar cómo es tu día a día y qué te gustaría cambiar.',
+        'Com origem na experiência clínica da sua fundadora, Inês, na área da neurodivergência, o projeto surge da ambição de reunir profissionais que partilham uma visão comum da psicologia: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito pela individualidade de cada pessoa.',
+        'Rooted in the clinical experience of its founder, Inês, in the field of neurodivergence, the project grew from the ambition to bring together professionals who share a common vision of psychology: a practice grounded in scientific knowledge, in the therapeutic relationship and in respect for each person’s individuality.',
+        'Con origen en la experiencia clínica de su fundadora, Inês, en el ámbito de la neurodivergencia, el proyecto surge de la ambición de reunir a profesionales que comparten una visión común de la psicología: una práctica sustentada en el conocimiento científico, en la relación terapéutica y en el respeto por la individualidad de cada persona.',
+      ),
+      T(
+        'A neurodivergência é um dos pilares da nossa identidade clínica, mas o nosso trabalho não se esgota nesta área. Acompanhamos crianças, adolescentes e adultos perante diferentes desafios emocionais, relacionais e de desenvolvimento, ao longo das várias etapas da vida.',
+        'Neurodivergence is one of the pillars of our clinical identity, but our work does not end there. We support children, adolescents and adults facing different emotional, relational and developmental challenges, across the various stages of life.',
+        'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero nuestro trabajo no se limita a esta área. Acompañamos a niños, adolescentes y adultos ante distintos desafíos emocionales, relacionales y del desarrollo, a lo largo de las diferentes etapas de la vida.',
+      ),
+      T(
+        'Selecionamos cuidadosamente os nossos profissionais, valorizando a sua formação, experiência clínica, competências complementares e compromisso com uma prática ética, humana e atualizada.',
+        'We carefully select our professionals, valuing their training, clinical experience, complementary skills and commitment to an ethical, humane and up-to-date practice.',
+        'Seleccionamos cuidadosamente a nuestros profesionales, valorando su formación, experiencia clínica, competencias complementarias y compromiso con una práctica ética, humana y actualizada.',
       ),
     ] as Tri[],
+    // Frase-manifesto destacada (laranja).
+    manifesto: T(
+      'Na nestminds, não procuramos que todas as pessoas se adaptem à mesma forma de viver. Procuramos compreender cada pessoa e ajudá-la a encontrar caminhos que façam sentido para si.',
+      'At nestminds, we don’t expect everyone to adapt to the same way of living. We seek to understand each person and help them find paths that make sense for them.',
+      'En nestminds, no buscamos que todas las personas se adapten a la misma forma de vivir. Buscamos comprender a cada persona y ayudarla a encontrar caminos que tengan sentido para ella.',
+    ),
     founder: {
-      caption: T('Dra. Inês Matos, a nossa fundadora.', 'Dr Inês Matos, our founder.', 'Dra. Inês Matos, nuestra fundadora.'),
+      // Legenda com o nome como ligação ao LinkedIn (item ajustado por António).
+      captionPrefix: T('Dra. ', 'Dr ', 'Dra. '),
+      name: 'Inês Matos',
+      captionSuffix: T(', a nossa fundadora.', ', our founder.', ', nuestra fundadora.'),
       linkedin: 'https://www.linkedin.com/in/inesmatospe/',
-      linkedinLabel: T('Ver perfil da Inês no LinkedIn', 'View Inês’s LinkedIn profile', 'Ver el perfil de Inês en LinkedIn'),
     },
   },
   especialidades: {
