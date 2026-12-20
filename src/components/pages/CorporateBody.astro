@@ -7,7 +7,7 @@ import SiteFooter from '../SiteFooter.astro';
 import ContactForm from '../ContactForm.astro';
 import Icon from '../Icon.astro';
 import { corporate as c, common } from '../../content/v1';
-import { pick, type Lang } from '../../lib/i18n';
+import { T, pick, type Lang } from '../../lib/i18n';
 import { localePath } from '../../lib/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,6 +29,11 @@ const policyHref = localePath('privacidade', lang);
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <img class="page-banner" src="/corporate.jpg" width="1100" height="734" loading="lazy"
+           alt={L(T('Equipa a colaborar num escritório', 'Team collaborating in an office', 'Equipo colaborando en una oficina'))} />
+    </div>
 
     <section id="servicos">
       <div class="container">
@@ -85,4 +90,5 @@ const policyHref = localePath('privacidade', lang);
 <style>
   .container.narrow { max-width: 760px; }
   .prose { max-width: 68ch; margin-left: auto; margin-right: auto; text-align: center; }
+  .page-banner { width: 100%; height: clamp(240px, 38vw, 380px); object-fit: cover; border-radius: var(--radius); display: block; }
 </style>

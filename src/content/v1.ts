@@ -1,5 +1,5 @@
 // ==========================================================================
-// nestminds — conteúdo da V1 (homepage + Corporate + International).
+// nestminds · conteúdo da V1 (homepage + Corporate + International).
 // Trilingue: PT (base) + EN + ES, via helper T() (ver lib/i18n.ts).
 // Dados por confirmar ficam em settings.ts; nunca inventar contactos,
 // credenciais ou preços. Editar aqui para iterar o conteúdo.
@@ -26,7 +26,7 @@ export const common = {
     'Usamos tus datos para responder a tu solicitud. Evita incluir información de salud.',
   ),
   policyLinkText: T('Como usamos os teus dados', 'How we use your data', 'Cómo usamos tus datos'),
-  // Mapa (item 23) — carregamento só após clique.
+  // Mapa (item 23): mostrado de imediato (decisão de António).
   map: {
     addressPt: 'Praça Rainha Dona Filipa 3, Lumiar, Lisboa', // sempre em PT para pesquisa
     show: T('Mostrar mapa do Google', 'Show Google map', 'Mostrar el mapa de Google'),
@@ -46,9 +46,9 @@ export const home = {
   lang: 'pt-PT',
   meta: {
     title: T(
-      'nestminds — Psicologia clínica em Lisboa e online',
-      'nestminds — Clinical psychology in Lisbon and online',
-      'nestminds — Psicología clínica en Lisboa y en línea',
+      'nestminds · Psicologia clínica em Lisboa e online',
+      'nestminds · Clinical psychology in Lisbon and online',
+      'nestminds · Psicología clínica en Lisboa y en línea',
     ),
     description: T(
       'Equipa de psicologia para crianças, adolescentes e adultos, presencial em Lisboa e online, com particular dedicação à neurodivergência. Marque uma consulta.',
@@ -226,9 +226,9 @@ export const home = {
     infoTitle: T('Informação', 'Information', 'Información'),
     herePrefix: T('Estamos no', 'We’re at', 'Estamos en'),
     hereSuffix: T(
-      ', no Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
-      ', in Lumiar — Praça Rainha Dona Filipa 3, Lisbon.',
-      ', en Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
+      ', no Lumiar, Praça Rainha Dona Filipa 3, Lisboa.',
+      ', in Lumiar, Praça Rainha Dona Filipa 3, Lisbon.',
+      ', en Lumiar, Praça Rainha Dona Filipa 3, Lisboa.',
     ),
     whatsappLabel: T('WhatsApp', 'WhatsApp', 'WhatsApp'),
     phoneLabel: T('Telefone', 'Phone', 'Teléfono'),
@@ -264,9 +264,9 @@ export const corporate = {
   lang: 'pt-PT',
   meta: {
     title: T(
-      'nestminds Corporate — Saúde psicológica para empresas',
-      'nestminds Corporate — Psychological wellbeing for companies',
-      'nestminds Corporate — Salud psicológica para empresas',
+      'nestminds Corporate · Saúde psicológica para empresas',
+      'nestminds Corporate · Psychological wellbeing for companies',
+      'nestminds Corporate · Salud psicológica para empresas',
     ),
     description: T(
       'Formação, workshops e programas de bem-estar psicológico para empresas e organizações, por profissionais de psicologia. Peça uma proposta à medida.',
@@ -422,12 +422,12 @@ export const international = {
   lang: 'en',
   meta: {
     title: T(
-      'Terapia em inglês em Lisboa e online · nestminds',
+      'Consultas na tua língua em Lisboa e online · nestminds',
       'Therapy in English in Lisbon and Online · nestminds',
       'Terapia en español en Lisboa y online · nestminds',
     ),
     description: T(
-      'Consulta em inglês em Lumiar, Lisboa, ou online. Sabe mais sobre as consultas e escolhe o idioma que preferes.',
+      'Consultas em português, inglês, espanhol e italiano em Lumiar, Lisboa, ou online. Escolhe o idioma da consulta e pede uma marcação.',
       'Meet a psychologist in English in Lumiar, Lisbon, or online. Find out about appointments and choose the language you prefer.',
       'Consulta con un profesional de la psicología en español en Lumiar, Lisboa, o por videollamada. Elige el idioma de la consulta y solicita una cita.',
     ),
@@ -446,12 +446,12 @@ export const international = {
       'nestminds International · Lisboa y en línea',
     ),
     h1: T(
-      'Sessões de terapia em inglês, em Lisboa e online.',
+      'Consultas na tua língua, em Lisboa e online.',
       'Therapy in English in Lisbon and online',
       'Terapia en español en Lisboa y online',
     ),
     text: T(
-      'Um espaço acolhedor para falares sobre o que te importa, em inglês — pensado para expatriados e para quem vive longe do seu país. As sessões estão também disponíveis em português, espanhol e italiano.',
+      'Um espaço acolhedor para falares sobre o que te importa, na tua língua. Fazemos consultas em português, inglês, espanhol e italiano, presencialmente em Lisboa e online.',
       'Speak to a psychologist in English, whether you’ve just arrived in Lisbon or have lived here for years. Sessions are also available in Portuguese, Spanish and Italian.',
       'Habla con un profesional de la psicología en español, tanto si acabas de llegar a Lisboa como si llevas años aquí. También ofrecemos consultas en portugués, inglés e italiano.',
     ),
@@ -497,15 +497,15 @@ export const international = {
       'Elige tu idioma · Presencial o en línea',
     ),
     text: T(
-      'As sessões estão disponíveis em português, inglês, espanhol e italiano — presencialmente em Lisboa e online, consoante a disponibilidade e a possibilidade de prestar apoio no local do cliente.',
-      'Sessions are available in Portuguese, English, Spanish and Italian — in person in Lisbon and online, subject to availability and to the possibility of providing care at the client’s location.',
-      'Las sesiones están disponibles en portugués, inglés, español e italiano — presencialmente en Lisboa y en línea, según la disponibilidad y la posibilidad de ofrecer atención en el lugar del cliente.',
+      'As sessões estão disponíveis em português, inglês, espanhol e italiano, presencialmente em Lisboa e online, consoante a disponibilidade e a possibilidade de prestar apoio no local do cliente.',
+      'Sessions are available in Portuguese, English, Spanish and Italian, in person in Lisbon and online, subject to availability and to the possibility of providing care at the client’s location.',
+      'Las sesiones están disponibles en portugués, inglés, español e italiano, presencialmente en Lisboa y en línea, según la disponibilidad y la posibilidad de ofrecer atención en el lugar del cliente.',
     ),
     items: ['English', 'Português', 'Español', 'Italiano'],
     modes: [
       {
         icon: 'pin',
-        title: T('Presencial — Lisboa', 'In person — Lisbon', 'Presencial — Lisboa'),
+        title: T('Presencial em Lisboa', 'In person in Lisbon', 'Presencial en Lisboa'),
         text: T('No nosso espaço, no Lumiar.', 'At our practice in Lumiar.', 'En nuestro espacio, en Lumiar.'),
       },
       {
@@ -544,9 +544,9 @@ export const international = {
     infoTitle: T('Informação', 'Information', 'Información'),
     herePrefix: T('Estamos no', 'We’re at', 'Estamos en'),
     hereSuffix: T(
-      ', no Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
-      ', in Lumiar — Praça Rainha Dona Filipa 3, Lisbon.',
-      ', en Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
+      ', no Lumiar, Praça Rainha Dona Filipa 3, Lisboa.',
+      ', in Lumiar, Praça Rainha Dona Filipa 3, Lisbon.',
+      ', en Lumiar, Praça Rainha Dona Filipa 3, Lisboa.',
     ),
     whatsappLabel: T('WhatsApp', 'WhatsApp', 'WhatsApp'),
     phoneLabel: T('Telefone', 'Phone', 'Teléfono'),
@@ -575,7 +575,7 @@ export const international = {
       {
         kind: 'select', name: 'preference', label: T('Preferência de consulta', 'Appointment preference', 'Preferencia de cita'), required: true,
         options: [
-          { value: 'Presencial — Lisboa', t: T('Presencial — Lisboa', 'In person — Lisbon', 'Presencial — Lisboa') },
+          { value: 'Presencial em Lisboa', t: T('Presencial em Lisboa', 'In person in Lisbon', 'Presencial en Lisboa') },
           { value: 'Online', t: T('Online', 'Online', 'En línea') },
           { value: 'Indiferente', t: T('Indiferente', 'Either', 'Indistinto') },
         ],

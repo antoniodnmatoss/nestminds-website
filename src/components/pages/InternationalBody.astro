@@ -9,7 +9,7 @@ import MapEmbed from '../MapEmbed.astro';
 import Icon from '../Icon.astro';
 import { settings } from '../../data/settings';
 import { international as c, common } from '../../content/v1';
-import { pick, type Lang } from '../../lib/i18n';
+import { T, pick, type Lang } from '../../lib/i18n';
 import { localePath } from '../../lib/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -31,6 +31,11 @@ const policyHref = localePath('privacidade', lang);
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <img class="page-banner" src="/international.jpg" width="1100" height="734" loading="lazy"
+           alt={L(T('Duas pessoas em conversa num café', 'Two people in conversation at a café', 'Dos personas conversando en una cafetería'))} />
+    </div>
 
     <section id="therapy">
       <div class="container">
@@ -82,12 +87,11 @@ const policyHref = localePath('privacidade', lang);
           <h2>{L(c.contact.title)}</h2>
           <p>{L(c.contact.text)}</p>
         </div>
-        <p class="price-line">{L(common.priceLine)}</p>
         <div class="contact-grid">
           <div class="contact-info">
             <p class="contact-here">
               <span>{L(c.contact.herePrefix)}</span>{' '}
-              <a href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span>{L(c.contact.hereSuffix)}</span>
+              <a class="nestspaces" href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span>{L(c.contact.hereSuffix)}</span>
             </p>
             <ul class="info-list">
               <li><strong>{L(c.contact.whatsappLabel)}</strong>: <a href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label={`WhatsApp: ${settings.whatsappDisplay}`}>{settings.whatsappDisplay}</a></li>
@@ -131,6 +135,7 @@ const policyHref = localePath('privacidade', lang);
 <style>
   .container.narrow { max-width: 760px; }
   .prose { max-width: 68ch; margin: 0 auto; text-align: center; }
+  .page-banner { width: 100%; height: clamp(240px, 38vw, 380px); object-fit: cover; border-radius: var(--radius); display: block; }
   .lang-choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 auto 32px; }
   .lang-choice {
     background: var(--color-white); border: 1px solid var(--color-sage); color: var(--color-sage-dark);

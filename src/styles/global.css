@@ -61,7 +61,7 @@ img, svg { max-width: 100%; display: block; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  font-weight: 600; line-height: 1.2; margin: 0 0 0.6em; color: var(--color-charcoal);
+  font-weight: 600; line-height: 1.2; margin: 0 0 0.6em; color: var(--color-sage-dark);
 }
 h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; }
 h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
@@ -109,8 +109,10 @@ section { padding: 72px 0; }
 }
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: var(--max-width); margin: 0 auto; }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-charcoal); }
-.nav-logo img { height: 40px; width: auto; }
-.nav-logo .wordmark { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; }
+/* Logo ao tamanho do nestspaces (~52px no cabeçalho, 44px em telemóvel) */
+.nav-logo img { height: 52px; width: 52px; }
+@media (max-width: 560px) { .nav-logo img { height: 44px; width: 44px; } }
+.nav-logo .wordmark { font-family: var(--font-heading); font-weight: 600; font-size: 1.55rem; }
 .nav-logo .wordmark .wm-nest { color: var(--color-sage-dark); }
 .nav-logo .wordmark .wm-minds { color: var(--color-terracotta); }
 .wordmark .wm-suffix { margin-left: 10px; font-weight: 500; color: var(--color-charcoal-muted); }
@@ -244,9 +246,9 @@ section { padding: 72px 0; }
 @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
 .site-footer h4, .footer-h { color: var(--color-white); font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 18px; }
 .site-footer p { color: rgba(255,255,255,0.6); }
-.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.footer-logo img { height: 34px; }
-.footer-logo .wordmark { font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; color: var(--color-white); }
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.footer-logo img { height: 52px; width: 52px; }
+.footer-logo .wordmark { font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; color: var(--color-white); }
 .footer-logo .wordmark .wm-minds { color: #E8A07F; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .footer-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.92rem; }
@@ -281,6 +283,10 @@ section { padding: 72px 0; }
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* Menção à marca nestspaces: laranja do nestspaces + bold */
+.nestspaces { color: var(--color-terracotta); font-weight: 700; }
+a.nestspaces:hover { color: var(--color-terracotta-dark); }
 
 /* Utility */
 .text-center { text-align: center; }

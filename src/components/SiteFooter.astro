@@ -1,6 +1,6 @@
 ---
-// Rodapé comum, por idioma. Email + telefone + WhatsApp, Livro de Reclamações
-// (item 08) e ligação à política de privacidade. Entidade PsiNest, Lda.
+// Rodapé comum, por idioma. Logótipo + tagline à esquerda, contactos à direita
+// (como no nestspaces). Livro de Reclamações + política no rodapé inferior.
 import { settings } from '../data/settings';
 import { T, pick, type Lang } from '../lib/i18n';
 import { localePath } from '../lib/routes';
@@ -15,27 +15,29 @@ const tagline = T(
 );
 const contactTitle = T('Contacto', 'Contact', 'Contacto');
 const privacy = T('Política de privacidade', 'Privacy policy', 'Política de privacidad');
-const complaints = T('Livro de Reclamações Eletrónico', 'Electronic Complaints Book', 'Libro de Reclamaciones Electrónico');
+const complaints = T('Livro de Reclamações', 'Complaints Book', 'Libro de Reclamaciones');
 ---
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-top">
-      <div class="footer-logo">
-        <img src="/nestminds-symbol.png" alt="" width="34" height="34" />
-        <span class="wordmark"><span class="wm-nest">nest</span><span class="wm-minds">minds</span>{suffix && <span class="wm-suffix">{suffix}</span>}</span>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="/nestminds-symbol.png" alt="" width="52" height="52" />
+          <span class="wordmark"><span class="wm-nest">nest</span><span class="wm-minds">minds</span>{suffix && <span class="wm-suffix">{suffix}</span>}</span>
+        </div>
+        <p>{L(tagline)}</p>
       </div>
-      <p>{L(tagline)}</p>
-    </div>
-    <div class="footer-contact">
-      <h2 class="footer-h">{L(contactTitle)}</h2>
-      <ul class="footer-links">
-        <li><a class="fc" href={`mailto:${settings.email}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{settings.email}</a></li>
-        <li><a class="fc" href={settings.phoneTel} aria-label={`${L(T('Telefone', 'Phone', 'Teléfono'))}: ${settings.phone}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg>{settings.phone}</a></li>
-        <li><a class="fc" href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label={`WhatsApp: ${settings.whatsappDisplay}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5a12 12 0 01-11.5-11.5A2 2 0 0110.5 2l1.6 4-1.8 1.8a10 10 0 005.9 5.9L18 11.9l4 1.6a2 2 0 01-2 2z"/></svg>WhatsApp · {settings.whatsappDisplay}</a></li>
-      </ul>
+      <div class="footer-contact">
+        <h2 class="footer-h">{L(contactTitle)}</h2>
+        <ul class="footer-links">
+          <li><a class="fc" href={`mailto:${settings.email}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{settings.email}</a></li>
+          <li><a class="fc" href={settings.phoneTel} aria-label={`${L(T('Telefone', 'Phone', 'Teléfono'))}: ${settings.phone}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg>{settings.phone}</a></li>
+          <li><a class="fc" href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label={`WhatsApp: ${settings.whatsappDisplay}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5a12 12 0 01-11.5-11.5A2 2 0 0110.5 2l1.6 4-1.8 1.8a10 10 0 005.9 5.9L18 11.9l4 1.6a2 2 0 01-2 2z"/></svg>WhatsApp · {settings.whatsappDisplay}</a></li>
+        </ul>
+      </div>
     </div>
     <div class="footer-bottom">
       <span>© {year} {settings.legalEntity}</span>
@@ -44,3 +46,11 @@ const complaints = T('Livro de Reclamações Eletrónico', 'Electronic Complaint
     </div>
   </div>
 </footer>
+<style>
+  .footer-grid { display: grid; gap: 40px; grid-template-columns: 1fr; margin-bottom: 36px; }
+  .footer-brand { max-width: 34ch; }
+  @media (min-width: 760px) {
+    .footer-grid { grid-template-columns: 1.5fr 1fr; align-items: start; }
+    .footer-contact { justify-self: end; text-align: left; }
+  }
+</style>

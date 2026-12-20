@@ -39,7 +39,7 @@ const policyHref = localePath('privacidade', lang);
           </div>
         </div>
         <div class="hero-visual has-photo tall">
-          <img class="photo" src="/nest-and-spaces.jpg" width="675" height="900" fetchpriority="high"
+          <img class="photo" src="/coelhos-hero.jpg" width="675" height="900" fetchpriority="high"
                alt={L(T('Peluches nas cores da nestminds', 'Plush toys in the nestminds colours', 'Peluches en los colores de nestminds'))} />
         </div>
       </div>
@@ -99,12 +99,11 @@ const policyHref = localePath('privacidade', lang);
           <h2>{L(c.contacto.title)}</h2>
           <p>{L(c.contacto.text)}</p>
         </div>
-        <p class="price-line">{L(common.priceLine)}</p>
         <div class="contact-grid">
           <div class="contact-info">
             <p class="contact-here">
               <span>{L(c.contacto.herePrefix)}</span>{' '}
-              <a href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span>{L(c.contacto.hereSuffix)}</span>
+              <a class="nestspaces" href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span>{L(c.contacto.hereSuffix)}</span>
             </p>
             <ul class="info-list">
               <li><strong>{L(c.contacto.whatsappLabel)}</strong>: <a href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label={`WhatsApp: ${settings.whatsappDisplay}`}>{settings.whatsappDisplay}</a></li>
