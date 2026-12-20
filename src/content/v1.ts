@@ -43,8 +43,8 @@ export const home = {
     ),
     text: T(
       'A nestminds é uma equipa de profissionais de psicologia dedicada ao acompanhamento de crianças, adolescentes e adultos. Prestamos consultas presenciais em Lisboa e online, com particular foco na neurodivergência e no respeito pela individualidade de cada pessoa.',
-      'nestminds is a team of psychology professionals dedicated to supporting children, adolescents and adults. We offer in-person sessions in Lisbon and online, with a particular focus on neurodivergence and respect for each person’s individuality.',
-      'nestminds es un equipo de profesionales de la psicología dedicado al acompañamiento de niños, adolescentes y adultos. Ofrecemos consultas presenciales en Lisboa y en línea, con especial atención a la neurodivergencia y al respeto por la individualidad de cada persona.',
+      'Nestminds is a team of psychology professionals dedicated to supporting children, adolescents and adults. We offer in-person sessions in Lisbon and online, with a particular focus on neurodivergence and respect for each person’s individuality.',
+      'Nestminds es un equipo de profesionales de la psicología dedicado al acompañamiento de niños, adolescentes y adultos. Ofrecemos consultas presenciales en Lisboa y en línea, con especial atención a la neurodivergencia y al respeto por la individualidad de cada persona.',
     ),
     ctaPrimary: { label: T('Pedir uma consulta', 'Book a session', 'Pedir una cita'), href: '#contacto' },
     ctaSecondary: { label: T('Conhecer as especialidades', 'See our specialties', 'Ver las especialidades'), href: '#especialidades' },
@@ -54,8 +54,8 @@ export const home = {
     paras: [
       T(
         'A nestminds nasceu da vontade de construir um projeto de psicologia que reconhece e valoriza a diversidade humana, respeitando as diferentes formas de pensar, sentir, comunicar e experienciar o mundo.',
-        'nestminds was born from the wish to build a psychology project that recognises and values human diversity, respecting the different ways of thinking, feeling, communicating and experiencing the world.',
-        'nestminds nació de la voluntad de construir un proyecto de psicología que reconoce y valora la diversidad humana, respetando las diferentes formas de pensar, sentir, comunicar y experimentar el mundo.',
+        'Nestminds was born from the wish to build a psychology project that recognises and values human diversity, respecting the different ways of thinking, feeling, communicating and experiencing the world.',
+        'Nestminds nació de la voluntad de construir un proyecto de psicología que reconoce y valora la diversidad humana, respetando las diferentes formas de pensar, sentir, comunicar y experimentar el mundo.',
       ),
       T(
         'Com origem na experiência clínica da sua fundadora, Inês, na área da neurodivergência, o projeto surge da ambição de reunir profissionais que partilham uma visão comum da psicologia: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito pela individualidade de cada pessoa.',
@@ -336,8 +336,8 @@ export const corporate = {
     paras: [
       T(
         'A nestminds é um projeto de psicologia criado pela Inês, dedicado ao acompanhamento psicológico e a iniciativas de saúde psicológica.',
-        'nestminds is a psychology project created by Inês, dedicated to psychological care and mental-health initiatives.',
-        'nestminds es un proyecto de psicología creado por Inês, dedicado al acompañamiento psicológico y a iniciativas de salud psicológica.',
+        'Nestminds is a psychology project created by Inês, dedicated to psychological care and mental-health initiatives.',
+        'Nestminds es un proyecto de psicología creado por Inês, dedicado al acompañamiento psicológico y a iniciativas de salud psicológica.',
       ),
       T(
         'Aplicamos conhecimento psicológico ao contexto organizacional, com formação e programas pensados para as pessoas que fazem cada empresa.',
@@ -479,8 +479,8 @@ export const international = {
     paras: [
       T(
         'A nestminds é um projeto de psicologia criado pela Inês, que oferece acompanhamento psicológico e iniciativas de saúde mental para crianças, adolescentes e adultos.',
-        'nestminds is a psychology project created by Inês, offering psychological care and mental-health initiatives for children, adolescents and adults.',
-        'nestminds es un proyecto de psicología creado por Inês, que ofrece acompañamiento psicológico e iniciativas de salud mental para niños, adolescentes y adultos.',
+        'Nestminds is a psychology project created by Inês, offering psychological care and mental-health initiatives for children, adolescents and adults.',
+        'Nestminds es un proyecto de psicología creado por Inês, que ofrece acompañamiento psicológico e iniciativas de salud mental para niños, adolescentes y adultos.',
       ),
       T(
         'Reunimos profissionais com competências complementares, com particular dedicação à neurodivergência e uma abordagem individualizada.',

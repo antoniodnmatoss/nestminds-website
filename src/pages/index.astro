@@ -33,6 +33,7 @@ import { tri } from '../lib/i18n';
     <!-- 2. SOBRE NÓS -->
     <section id="sobre" class="section-alt">
       <div class="container">
+        <div class="section-head"><h2 {...tri(c.sobre.title)}>{c.sobre.title.pt}</h2></div>
         <div class="founder-layout">
           <div class="founder-media">
             <img class="founder-photo" src="/founder.jpg" alt="Inês — fundadora da nestminds"
@@ -40,7 +41,6 @@ import { tri } from '../lib/i18n';
             <p class="founder-caption" {...tri(c.sobre.founder.title)}>{c.sobre.founder.title.pt}</p>
           </div>
           <div class="founder-copy">
-            <h2 {...tri(c.sobre.title)}>{c.sobre.title.pt}</h2>
             {c.sobre.paras.map((p) => <p {...tri(p)}>{p.pt}</p>)}
             <p class="founder-manifesto" {...tri(c.sobre.manifesto)}>{c.sobre.manifesto.pt}</p>
           </div>
@@ -114,7 +114,7 @@ import { tri } from '../lib/i18n';
   .hero-visual img.photo { object-position: center 42%; }
 
   /* Sobre nós — layout de fundadora (foto limpa) */
-  .founder-layout { display: grid; gap: 36px; grid-template-columns: 1fr; align-items: center; }
+  .founder-layout { display: grid; gap: 36px; grid-template-columns: 1fr; align-items: start; }
   .founder-media { width: 100%; max-width: 280px; margin: 0 auto; }
   .founder-photo {
     display: block; width: 100%; height: auto;
