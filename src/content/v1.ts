@@ -115,7 +115,7 @@ export const home = {
     founder: {
       // Legenda com o nome como ligação ao LinkedIn (item ajustado por António).
       captionPrefix: T('Dra. ', 'Dr ', 'Dra. '),
-      name: 'Inês Matos',
+      name: 'Inês Teixeira de Matos',
       captionSuffix: T(', a nossa fundadora.', ', our founder.', ', nuestra fundadora.'),
       linkedin: 'https://www.linkedin.com/in/inesmatospe/',
     },
