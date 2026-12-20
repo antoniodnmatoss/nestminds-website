@@ -1,85 +1,229 @@
 // ==========================================================================
-// Nest Minds — conteúdo da V1 (homepage + Corporate + International).
-// Rascunhos do brief nestminds-instructions.md. Dados por confirmar ficam
-// como TODO em settings.ts; nunca inventar contactos, credenciais ou preços.
-// Editar aqui para iterar o conteúdo sem mexer na estrutura.
+// nestminds — conteúdo da V1 (homepage + Corporate + International).
+// Trilingue: PT (base) + EN + ES, via helper T() (ver lib/i18n.ts).
+// Dados por confirmar ficam em settings.ts; nunca inventar contactos,
+// credenciais ou preços. Editar aqui para iterar o conteúdo.
 // ==========================================================================
 
-export type NavItem = { label: string; href: string; newTab?: boolean };
-export type Card = { icon: string; title: string; text: string };
+import { T, type Tri } from '../lib/i18n';
+
+export type NavItem = { label: Tri; href: string; newTab?: boolean };
+export type Card = { icon: string; title: Tri; text: Tri; featured?: boolean };
+export type SelectOption = { value: string; t: Tri };
 export type FormField =
-  | { kind: 'text' | 'email' | 'tel'; name: string; label: string; required?: boolean }
-  | { kind: 'select'; name: string; label: string; required?: boolean; options: string[] }
-  | { kind: 'textarea'; name: string; label: string; required?: boolean };
+  | { kind: 'text' | 'email' | 'tel'; name: string; label: Tri; required?: boolean }
+  | { kind: 'select'; name: string; label: Tri; required?: boolean; options: SelectOption[] }
+  | { kind: 'textarea'; name: string; label: Tri; required?: boolean };
 
 // --------------------------------------------------------------- HOMEPAGE
 export const home = {
   lang: 'pt-PT',
   meta: {
-    title: 'Nest Minds — Psicologia clínica em Lisboa e online',
+    title: 'nestminds — Psicologia clínica em Lisboa e online',
     description:
       'Equipa de psicologia para crianças, adolescentes e adultos, presencial em Lisboa e online, com particular dedicação à neurodivergência. Marque uma consulta.',
   },
   nav: [
-    { label: 'Sobre nós', href: '#sobre' },
-    { label: 'Especialidades', href: '#especialidades' },
-    { label: 'Corporate', href: '/corporate', newTab: true },
-    { label: 'International', href: '/international', newTab: true },
-    { label: 'Contacto', href: '#contacto' },
+    { label: T('Sobre nós', 'About us', 'Sobre nosotros'), href: '#sobre' },
+    { label: T('Especialidades', 'Specialties', 'Especialidades'), href: '#especialidades' },
+    { label: T('Corporate', 'Corporate', 'Corporate'), href: '/corporate', newTab: true },
+    { label: T('International', 'International', 'International'), href: '/international', newTab: true },
+    { label: T('Contacto', 'Contact', 'Contacto'), href: '#contacto' },
   ] as NavItem[],
   hero: {
-    eyebrow: 'Psicologia clínica · Lisboa e online',
-    h1: 'Psicologia para diferentes formas de sentir, pensar e viver.',
-    text: 'A Nest Minds é uma equipa de profissionais de psicologia dedicada ao acompanhamento de crianças, adolescentes e adultos. Prestamos consultas presenciais em Lisboa e online, com particular foco na neurodivergência e no respeito pela individualidade de cada pessoa.',
-    ctaPrimary: { label: 'Pedir uma consulta', href: '#contacto' },
-    ctaSecondary: { label: 'Conhecer as especialidades', href: '#especialidades' },
+    eyebrow: T(
+      'Psicologia clínica · Lisboa e online',
+      'Clinical psychology · Lisbon & online',
+      'Psicología clínica · Lisboa y en línea',
+    ),
+    h1: T(
+      'Psicologia para diferentes formas de sentir, pensar e viver.',
+      'Psychology for different ways of feeling, thinking and living.',
+      'Psicología para distintas formas de sentir, pensar y vivir.',
+    ),
+    text: T(
+      'A nestminds é uma equipa de profissionais de psicologia dedicada ao acompanhamento de crianças, adolescentes e adultos. Prestamos consultas presenciais em Lisboa e online, com particular foco na neurodivergência e no respeito pela individualidade de cada pessoa.',
+      'nestminds is a team of psychology professionals dedicated to supporting children, adolescents and adults. We offer in-person sessions in Lisbon and online, with a particular focus on neurodivergence and respect for each person’s individuality.',
+      'nestminds es un equipo de profesionales de la psicología dedicado al acompañamiento de niños, adolescentes y adultos. Ofrecemos consultas presenciales en Lisboa y en línea, con especial atención a la neurodivergencia y al respeto por la individualidad de cada persona.',
+    ),
+    ctaPrimary: { label: T('Pedir uma consulta', 'Book a session', 'Pedir una cita'), href: '#contacto' },
+    ctaSecondary: { label: T('Conhecer as especialidades', 'See our specialties', 'Ver las especialidades'), href: '#especialidades' },
   },
   sobre: {
-    title: 'Sobre nós',
+    title: T('Sobre nós', 'About us', 'Sobre nosotros'),
     paras: [
-      'A Nest Minds nasce da vontade de criar uma equipa de saúde psicológica com um foco diferenciador na neurodivergência, sem perder de vista as necessidades de saúde mental de cada pessoa.',
-      'O projeto pretende reunir profissionais com competências complementares, selecionados pela sua formação, experiência clínica e alinhamento com os princípios da Nest Minds. A ambição é oferecer um acompanhamento cuidado, individualizado e sustentado pelo trabalho em equipa.',
-    ],
+      T(
+        'A nestminds nasceu da vontade de construir um projeto de psicologia que reconhece e valoriza a diversidade humana, respeitando as diferentes formas de pensar, sentir, comunicar e experienciar o mundo.',
+        'nestminds was born from the wish to build a psychology project that recognises and values human diversity, respecting the different ways of thinking, feeling, communicating and experiencing the world.',
+        'nestminds nació de la voluntad de construir un proyecto de psicología que reconoce y valora la diversidad humana, respetando las diferentes formas de pensar, sentir, comunicar y experimentar el mundo.',
+      ),
+      T(
+        'Com origem na experiência clínica da sua fundadora, Inês, na área da neurodivergência, o projeto surge da ambição de reunir profissionais que partilham uma visão comum da psicologia: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito pela individualidade de cada pessoa.',
+        'Rooted in the clinical experience of its founder, Inês, in the field of neurodivergence, the project grew from the ambition to bring together professionals who share a common vision of psychology: a practice grounded in scientific knowledge, in the therapeutic relationship and in respect for each person’s individuality.',
+        'Con origen en la experiencia clínica de su fundadora, Inês, en el ámbito de la neurodivergencia, el proyecto surge de la ambición de reunir a profesionales que comparten una visión común de la psicología: una práctica sustentada en el conocimiento científico, en la relación terapéutica y en el respeto por la individualidad de cada persona.',
+      ),
+      T(
+        'A neurodivergência é um dos pilares da nossa identidade clínica, mas o nosso trabalho não se esgota nesta área. Acompanhamos crianças, adolescentes e adultos perante diferentes desafios emocionais, relacionais e de desenvolvimento, ao longo das várias etapas da vida.',
+        'Neurodivergence is one of the pillars of our clinical identity, but our work does not end there. We support children, adolescents and adults facing different emotional, relational and developmental challenges, across the various stages of life.',
+        'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero nuestro trabajo no se limita a esta área. Acompañamos a niños, adolescentes y adultos ante distintos desafíos emocionales, relacionales y del desarrollo, a lo largo de las diferentes etapas de la vida.',
+      ),
+      T(
+        'Selecionamos cuidadosamente os nossos profissionais, valorizando a sua formação, experiência clínica, competências complementares e compromisso com uma prática ética, humana e atualizada.',
+        'We carefully select our professionals, valuing their training, clinical experience, complementary skills and commitment to an ethical, humane and up-to-date practice.',
+        'Seleccionamos cuidadosamente a nuestros profesionales, valorando su formación, experiencia clínica, competencias complementarias y compromiso con una práctica ética, humana y actualizada.',
+      ),
+      T(
+        'Acreditamos que a qualidade do acompanhamento psicológico se constrói também através da colaboração, da partilha de conhecimento e da formação contínua. Mais do que reunir profissionais, queremos construir uma equipa com uma visão partilhada sobre a saúde psicológica.',
+        'We believe that the quality of psychological care is also built through collaboration, the sharing of knowledge and ongoing training. More than bringing professionals together, we want to build a team with a shared vision of psychological health.',
+        'Creemos que la calidad del acompañamiento psicológico se construye también a través de la colaboración, el intercambio de conocimiento y la formación continua. Más que reunir a profesionales, queremos construir un equipo con una visión compartida sobre la salud psicológica.',
+      ),
+    ] as Tri[],
+    // Última frase destacada — funciona como manifesto da nestminds.
+    manifesto: T(
+      'Na nestminds, não procuramos que todas as pessoas se adaptem à mesma forma de viver. Procuramos compreender cada pessoa e ajudá-la a encontrar caminhos que façam sentido para si.',
+      'At nestminds, we don’t expect everyone to adapt to the same way of living. We seek to understand each person and help them find paths that make sense for them.',
+      'En nestminds, no buscamos que todas las personas se adapten a la misma forma de vivir. Buscamos comprender a cada persona y ayudarla a encontrar caminos que tengan sentido para ella.',
+    ),
     founder: {
-      title: 'Inês — Fundadora',
-      // Biografia e fotografia a fornecer/validar pela Inês (não inventar).
-      bioPending: 'Biografia por confirmar — a Inês fornece o texto final, a fotografia e as credenciais.',
-      photoPending: true,
+      title: T('Dra. Inês Matos, a nossa fundadora.', 'Dr Inês Matos, our founder.', 'Dra. Inês Matos, nuestra fundadora.'),
+      photoPending: false,
     },
   },
   especialidades: {
-    title: 'Especialidades e serviços',
-    intro:
-      'A neurodivergência é uma área de especial dedicação da Nest Minds. Acompanhamos também crianças, adolescentes e adultos com outras necessidades de saúde psicológica, e desenvolvemos serviços para empresas e para a comunidade internacional.',
-    // Os 5 primeiros são informativos; Corporate e International são links.
+    title: T('Especialidades e serviços', 'Specialties & services', 'Especialidades y servicios'),
+    intro: T(
+      'A neurodivergência é uma área de especial dedicação da nestminds. Acompanhamos também crianças, adolescentes e adultos com outras necessidades de saúde psicológica, e desenvolvemos serviços para empresas e para a comunidade internacional.',
+      'Neurodivergence is an area of special dedication at nestminds. We also support children, adolescents and adults with other psychological-health needs, and we develop services for companies and for the international community.',
+      'La neurodivergencia es un área de especial dedicación en nestminds. También acompañamos a niños, adolescentes y adultos con otras necesidades de salud psicológica, y desarrollamos servicios para empresas y para la comunidad internacional.',
+    ),
+    // Ordem pedida: PHDA, Autismo, Infância, Adolescência, Adultos, Envelhecimento, Terapia de casal.
     cards: [
-      { icon: 'focus', title: 'PHDA', text: 'Avaliação e acompanhamento psicológico, com foco na compreensão do funcionamento individual e nas necessidades do dia a dia.', featured: true },
-      { icon: 'brain', title: 'Autismo', text: 'Avaliação e acompanhamento orientados para as necessidades, experiências e características individuais de cada pessoa.', featured: true },
-      { icon: 'child', title: 'Adolescência', text: 'Acompanhamento psicológico dos desafios emocionais, escolares, sociais e familiares desta fase da vida.' },
-      { icon: 'heart', title: 'Infância', text: 'Apoio ao desenvolvimento emocional e psicológico das crianças, em articulação com as famílias quando adequado.' },
-      { icon: 'adult', title: 'Adultos', text: 'Acompanhamento psicológico de questões emocionais, relacionais, ansiedade, stress e momentos de mudança.' },
-    ] as (Card & { featured?: boolean })[],
+      {
+        icon: 'focus', featured: true,
+        title: T('PHDA', 'ADHD', 'TDAH'),
+        text: T(
+          'Avaliação e acompanhamento psicológico, com foco na compreensão do funcionamento individual e nas necessidades do dia a dia.',
+          'Assessment and psychological support, focused on understanding individual functioning and everyday needs.',
+          'Evaluación y acompañamiento psicológico, centrados en comprender el funcionamiento individual y las necesidades del día a día.',
+        ),
+      },
+      {
+        icon: 'brain', featured: true,
+        title: T('Autismo', 'Autism', 'Autismo'),
+        text: T(
+          'Avaliação e acompanhamento orientados para as necessidades, experiências e características individuais de cada pessoa.',
+          'Assessment and support oriented to each person’s individual needs, experiences and characteristics.',
+          'Evaluación y acompañamiento orientados a las necesidades, experiencias y características individuales de cada persona.',
+        ),
+      },
+      {
+        icon: 'child',
+        title: T('Infância', 'Childhood', 'Infancia'),
+        text: T(
+          'Apoio ao desenvolvimento emocional e psicológico das crianças, em articulação com as famílias quando adequado.',
+          'Support for children’s emotional and psychological development, working with families when appropriate.',
+          'Apoyo al desarrollo emocional y psicológico de los niños, en coordinación con las familias cuando es adecuado.',
+        ),
+      },
+      {
+        icon: 'academy',
+        title: T('Adolescência', 'Adolescence', 'Adolescencia'),
+        text: T(
+          'Acompanhamento psicológico dos desafios emocionais, escolares, sociais e familiares desta fase da vida.',
+          'Psychological support for the emotional, academic, social and family challenges of this stage of life.',
+          'Acompañamiento psicológico de los desafíos emocionales, escolares, sociales y familiares de esta etapa de la vida.',
+        ),
+      },
+      {
+        icon: 'adult',
+        title: T('Adultos', 'Adults', 'Adultos'),
+        text: T(
+          'Acompanhamento psicológico de questões emocionais, relacionais, ansiedade, stress e momentos de mudança.',
+          'Psychological support for emotional and relational concerns, anxiety, stress and moments of change.',
+          'Acompañamiento psicológico de cuestiones emocionales, relacionales, ansiedad, estrés y momentos de cambio.',
+        ),
+      },
+      {
+        icon: 'care',
+        title: T('Envelhecimento', 'Ageing', 'Envejecimiento'),
+        text: T(
+          'Acompanhamento psicológico na terceira idade, apoiando a adaptação às mudanças desta fase e a qualidade de vida.',
+          'Psychological support in later life, helping people adapt to the changes of this stage and sustain quality of life.',
+          'Acompañamiento psicológico en la tercera edad, apoyando la adaptación a los cambios de esta etapa y la calidad de vida.',
+        ),
+      },
+      {
+        icon: 'heart',
+        title: T('Terapia de casal', 'Couples therapy', 'Terapia de pareja'),
+        text: T(
+          'Espaço para melhorar a comunicação, compreender conflitos e fortalecer a relação entre o casal.',
+          'A space to improve communication, understand conflict and strengthen the relationship between partners.',
+          'Un espacio para mejorar la comunicación, comprender los conflictos y fortalecer la relación de pareja.',
+        ),
+      },
+    ] as Card[],
     linkCards: [
-      { icon: 'talk', title: 'Corporate', text: 'Formação, workshops e programas de wellbeing e saúde psicológica para empresas e organizações.', href: '/corporate', cta: 'Saber mais' },
-      { icon: 'globe', title: 'International', text: 'Consultas presenciais em Lisboa e online, em português, inglês, espanhol e italiano.', href: '/international', cta: 'Saber mais' },
+      {
+        icon: 'talk', href: '/corporate',
+        title: T('Corporate', 'Corporate', 'Corporate'),
+        text: T(
+          'Formação, workshops e programas de wellbeing e saúde psicológica para empresas e organizações.',
+          'Training, workshops and wellbeing and psychological-health programmes for companies and organisations.',
+          'Formación, talleres y programas de bienestar y salud psicológica para empresas y organizaciones.',
+        ),
+        cta: T('Saber mais', 'Learn more', 'Saber más'),
+      },
+      {
+        icon: 'globe', href: '/international',
+        title: T('International', 'International', 'International'),
+        text: T(
+          'Consultas presenciais em Lisboa e online, em português, inglês, espanhol e italiano.',
+          'In-person sessions in Lisbon and online, in Portuguese, English, Spanish and Italian.',
+          'Consultas presenciales en Lisboa y en línea, en portugués, inglés, español e italiano.',
+        ),
+        cta: T('Saber mais', 'Learn more', 'Saber más'),
+      },
     ],
   },
   contacto: {
-    title: 'Vamos conversar.',
-    text: 'Para marcar uma consulta ou esclarecer uma dúvida, envia-nos uma mensagem.',
-    infoTitle: 'Informação',
-    info: [
-      { label: 'Consultas presenciais', value: 'Praça Rainha Dona Filipa, 3, Lumiar, Lisboa' },
-      { label: 'Consultas online', value: 'Mediante marcação e disponibilidade' },
-    ],
-    sensitive: 'Este é um pedido de contacto, não uma recolha de historial clínico. Por favor, não inclua dados de saúde sensíveis nesta mensagem.',
-    submit: 'Enviar mensagem',
+    title: T('Vamos conversar.', 'Let’s talk.', 'Hablemos.'),
+    text: T(
+      'Para marcar uma consulta ou esclarecer uma dúvida, envia-nos uma mensagem.',
+      'To book a session or ask a question, send us a message.',
+      'Para pedir una cita o resolver una duda, envíanos un mensaje.',
+    ),
+    infoTitle: T('Informação', 'Information', 'Información'),
+    herePrefix: T('Estamos no', 'We’re at', 'Estamos en'),
+    hereSuffix: T(
+      ', no Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
+      ', in Lumiar — Praça Rainha Dona Filipa 3, Lisbon.',
+      ', en Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
+    ),
+    whatsappLabel: T('WhatsApp', 'WhatsApp', 'WhatsApp'),
+    phoneLabel: T('Telefone', 'Phone', 'Teléfono'),
+    emailLabel: T('E-mail', 'Email', 'Correo'),
+    onlineLabel: T('Consultas online', 'Online sessions', 'Consultas en línea'),
+    onlineValue: T('Mediante marcação e disponibilidade', 'By appointment, subject to availability', 'Mediante cita y disponibilidad'),
+    mapsCta: T('Ver no Google Maps ↗', 'View on Google Maps ↗', 'Ver en Google Maps ↗'),
+    sensitive: T(
+      'Este é um pedido de contacto, não uma recolha de historial clínico. Por favor, não inclua dados de saúde sensíveis nesta mensagem.',
+      'This is a contact request, not a clinical intake. Please don’t include sensitive health information in this message.',
+      'Esto es una solicitud de contacto, no una recogida de historial clínico. Por favor, no incluyas datos de salud sensibles en este mensaje.',
+    ),
+    submit: T('Enviar mensagem', 'Send message', 'Enviar mensaje'),
     fields: [
-      { kind: 'text', name: 'name', label: 'Nome', required: true },
-      { kind: 'email', name: 'email', label: 'E-mail', required: true },
-      { kind: 'tel', name: 'phone', label: 'Telefone (opcional)' },
-      { kind: 'select', name: 'assunto', label: 'Assunto', required: true, options: ['Pedido de consulta', 'Informação sobre serviços', 'Outro assunto'] },
-      { kind: 'textarea', name: 'message', label: 'Mensagem', required: true },
+      { kind: 'text', name: 'name', label: T('Nome', 'Name', 'Nombre'), required: true },
+      { kind: 'email', name: 'email', label: T('E-mail', 'Email', 'Correo electrónico'), required: true },
+      { kind: 'tel', name: 'phone', label: T('Telefone (opcional)', 'Phone (optional)', 'Teléfono (opcional)') },
+      {
+        kind: 'select', name: 'assunto', label: T('Assunto', 'Subject', 'Asunto'), required: true,
+        options: [
+          { value: 'Pedido de consulta', t: T('Pedido de consulta', 'Appointment request', 'Solicitud de cita') },
+          { value: 'Informação sobre serviços', t: T('Informação sobre serviços', 'Information about services', 'Información sobre servicios') },
+          { value: 'Outro assunto', t: T('Outro assunto', 'Other', 'Otro asunto') },
+        ],
+      },
+      { kind: 'textarea', name: 'message', label: T('Mensagem', 'Message', 'Mensaje'), required: true },
     ] as FormField[],
   },
 };
@@ -88,58 +232,149 @@ export const home = {
 export const corporate = {
   lang: 'pt-PT',
   meta: {
-    title: 'Nest Minds Corporate — Saúde psicológica para empresas',
+    title: 'nestminds Corporate — Saúde psicológica para empresas',
     description:
       'Formação, workshops e programas de bem-estar psicológico para empresas e organizações, por profissionais de psicologia. Peça uma proposta à medida.',
   },
   suffix: 'Corporate',
   nav: [
-    { label: 'Serviços', href: '#servicos' },
-    { label: 'Para quem', href: '#paraquem' },
-    { label: 'Pedir proposta', href: '#contacto' },
-    { label: 'Site principal', href: '/' },
+    { label: T('Serviços', 'Services', 'Servicios'), href: '#servicos' },
+    { label: T('Para quem', 'Who it’s for', 'Para quién'), href: '#paraquem' },
+    { label: T('Pedir proposta', 'Request a proposal', 'Pedir propuesta'), href: '#contacto' },
+    { label: T('Site principal', 'Main website', 'Sitio principal'), href: '/' },
   ] as NavItem[],
   hero: {
-    eyebrow: 'Nest Minds Corporate',
-    h1: 'Saúde mental para equipas e organizações.',
-    text: 'Formação e soluções de bem-estar psicológico desenvolvidas por profissionais de psicologia, pensadas para as necessidades reais de cada organização.',
-    ctaPrimary: { label: 'Pedir proposta', href: '#contacto' },
-    ctaSecondary: { label: 'Conhecer os serviços', href: '#servicos' },
+    eyebrow: T('nestminds Corporate', 'nestminds Corporate', 'nestminds Corporate'),
+    h1: T(
+      'Saúde mental para equipas e organizações.',
+      'Mental health for teams and organisations.',
+      'Salud mental para equipos y organizaciones.',
+    ),
+    text: T(
+      'Formação e soluções de bem-estar psicológico desenvolvidas por profissionais de psicologia, pensadas para as necessidades reais de cada organização.',
+      'Training and psychological-wellbeing solutions developed by psychology professionals, designed around the real needs of each organisation.',
+      'Formación y soluciones de bienestar psicológico desarrolladas por profesionales de la psicología, pensadas para las necesidades reales de cada organización.',
+    ),
+    ctaPrimary: { label: T('Pedir proposta', 'Request a proposal', 'Pedir propuesta'), href: '#contacto' },
+    ctaSecondary: { label: T('Conhecer os serviços', 'See our services', 'Ver los servicios'), href: '#servicos' },
   },
   servicos: {
-    title: 'Serviços',
+    title: T('Serviços', 'Services', 'Servicios'),
     items: [
-      { icon: 'talk', title: 'Workshops e formação', text: 'Gestão de stress, prevenção do burnout, inteligência emocional e comunicação.' },
-      { icon: 'care', title: 'Wellbeing e saúde psicológica', text: 'Iniciativas de sensibilização e programas de bem-estar para colaboradores.' },
-      { icon: 'brain', title: 'Neurodiversidade e inclusão', text: 'Formação para compreender diferentes necessidades e promover ambientes mais inclusivos.' },
-      { icon: 'academy', title: 'Programas personalizados', text: 'Propostas ajustadas às necessidades e objetivos de cada organização.' },
+      {
+        icon: 'talk',
+        title: T('Workshops e formação', 'Workshops & training', 'Talleres y formación'),
+        text: T(
+          'Gestão de stress, prevenção do burnout, inteligência emocional e comunicação.',
+          'Stress management, burnout prevention, emotional intelligence and communication.',
+          'Gestión del estrés, prevención del burnout, inteligencia emocional y comunicación.',
+        ),
+      },
+      {
+        icon: 'care',
+        title: T('Wellbeing e saúde psicológica', 'Wellbeing & psychological health', 'Bienestar y salud psicológica'),
+        text: T(
+          'Iniciativas de sensibilização e programas de bem-estar para colaboradores.',
+          'Awareness initiatives and wellbeing programmes for employees.',
+          'Iniciativas de sensibilización y programas de bienestar para los colaboradores.',
+        ),
+      },
+      {
+        icon: 'brain',
+        title: T('Neurodiversidade e inclusão', 'Neurodiversity & inclusion', 'Neurodiversidad e inclusión'),
+        text: T(
+          'Formação para compreender diferentes necessidades e promover ambientes mais inclusivos.',
+          'Training to understand different needs and foster more inclusive environments.',
+          'Formación para comprender diferentes necesidades y promover entornos más inclusivos.',
+        ),
+      },
+      {
+        icon: 'academy',
+        title: T('Programas personalizados', 'Tailored programmes', 'Programas personalizados'),
+        text: T(
+          'Propostas ajustadas às necessidades e objetivos de cada organização.',
+          'Proposals tailored to the needs and goals of each organisation.',
+          'Propuestas ajustadas a las necesidades y objetivos de cada organización.',
+        ),
+      },
     ] as Card[],
   },
   paraQuem: {
-    title: 'Para quem?',
+    title: T('Para quem?', 'Who it’s for', '¿Para quién?'),
     items: [
-      { icon: 'adult', title: 'Colaboradores', text: 'Apoio ao bem-estar psicológico e ferramentas práticas para o dia a dia.' },
-      { icon: 'focus', title: 'RH e lideranças', text: 'Soluções para cuidar das equipas e promover uma cultura saudável.' },
-      { icon: 'globe', title: 'Organizações e equipas', text: 'Programas à medida da dimensão e dos objetivos de cada organização.' },
+      {
+        icon: 'adult',
+        title: T('Colaboradores', 'Employees', 'Colaboradores'),
+        text: T(
+          'Apoio ao bem-estar psicológico e ferramentas práticas para o dia a dia.',
+          'Support for psychological wellbeing and practical tools for everyday life.',
+          'Apoyo al bienestar psicológico y herramientas prácticas para el día a día.',
+        ),
+      },
+      {
+        icon: 'focus',
+        title: T('RH e lideranças', 'HR & leadership', 'RR. HH. y liderazgo'),
+        text: T(
+          'Soluções para cuidar das equipas e promover uma cultura saudável.',
+          'Solutions to care for teams and promote a healthy culture.',
+          'Soluciones para cuidar de los equipos y promover una cultura saludable.',
+        ),
+      },
+      {
+        icon: 'globe',
+        title: T('Organizações e equipas', 'Organisations & teams', 'Organizaciones y equipos'),
+        text: T(
+          'Programas à medida da dimensão e dos objetivos de cada organização.',
+          'Programmes tailored to the size and goals of each organisation.',
+          'Programas a medida del tamaño y los objetivos de cada organización.',
+        ),
+      },
     ] as Card[],
   },
   quemSomos: {
-    title: 'Quem somos',
+    title: T('Quem somos', 'Who we are', 'Quiénes somos'),
     paras: [
-      'A Nest Minds é um projeto de psicologia criado pela Inês, dedicado ao acompanhamento psicológico e a iniciativas de saúde psicológica.',
-      'Aplicamos conhecimento psicológico ao contexto organizacional, com formação e programas pensados para as pessoas que fazem cada empresa.',
-    ],
+      T(
+        'A nestminds é um projeto de psicologia criado pela Inês, dedicado ao acompanhamento psicológico e a iniciativas de saúde psicológica.',
+        'nestminds is a psychology project created by Inês, dedicated to psychological care and mental-health initiatives.',
+        'nestminds es un proyecto de psicología creado por Inês, dedicado al acompañamiento psicológico y a iniciativas de salud psicológica.',
+      ),
+      T(
+        'Aplicamos conhecimento psicológico ao contexto organizacional, com formação e programas pensados para as pessoas que fazem cada empresa.',
+        'We apply psychological knowledge to the organisational context, with training and programmes designed for the people who make up each company.',
+        'Aplicamos el conocimiento psicológico al contexto organizacional, con formación y programas pensados para las personas que forman cada empresa.',
+      ),
+    ] as Tri[],
   },
   contacto: {
-    title: 'Vamos falar sobre a tua empresa?',
-    text: 'Deixa os teus dados e o que procuras. Respondemos com uma proposta adaptada à tua organização.',
-    submit: 'Pedir proposta',
+    title: T('Vamos falar sobre a tua empresa?', 'Let’s talk about your company', '¿Hablamos de tu empresa?'),
+    text: T(
+      'Deixa os teus dados e o que procuras. Respondemos com uma proposta adaptada à tua organização.',
+      'Leave your details and what you’re looking for. We’ll reply with a proposal tailored to your organisation.',
+      'Déjanos tus datos y lo que buscas. Te responderemos con una propuesta adaptada a tu organización.',
+    ),
+    submit: T('Pedir proposta', 'Request a proposal', 'Pedir propuesta'),
     fields: [
-      { kind: 'text', name: 'name', label: 'Nome', required: true },
-      { kind: 'text', name: 'company', label: 'Empresa', required: true },
-      { kind: 'email', name: 'email', label: 'E-mail profissional', required: true },
-      { kind: 'select', name: 'interest', label: 'Interesse', required: true, options: ['Workshops e formação', 'Wellbeing', 'Neurodiversidade e inclusão', 'Programa personalizado'] },
-      { kind: 'textarea', name: 'message', label: 'Mensagem (objetivos, necessidades ou dimensão da equipa)', required: true },
+      { kind: 'text', name: 'name', label: T('Nome', 'Name', 'Nombre'), required: true },
+      { kind: 'text', name: 'company', label: T('Empresa', 'Company', 'Empresa'), required: true },
+      { kind: 'email', name: 'email', label: T('E-mail profissional', 'Work email', 'Correo profesional'), required: true },
+      {
+        kind: 'select', name: 'interest', label: T('Interesse', 'Interest', 'Interés'), required: true,
+        options: [
+          { value: 'Workshops e formação', t: T('Workshops e formação', 'Workshops & training', 'Talleres y formación') },
+          { value: 'Wellbeing', t: T('Wellbeing', 'Wellbeing', 'Bienestar') },
+          { value: 'Neurodiversidade e inclusão', t: T('Neurodiversidade e inclusão', 'Neurodiversity & inclusion', 'Neurodiversidad e inclusión') },
+          { value: 'Programa personalizado', t: T('Programa personalizado', 'Tailored programme', 'Programa personalizado') },
+        ],
+      },
+      {
+        kind: 'textarea', name: 'message', required: true,
+        label: T(
+          'Mensagem (objetivos, necessidades ou dimensão da equipa)',
+          'Message (goals, needs or team size)',
+          'Mensaje (objetivos, necesidades o tamaño del equipo)',
+        ),
+      },
     ] as FormField[],
   },
 };
@@ -148,64 +383,159 @@ export const corporate = {
 export const international = {
   lang: 'en',
   meta: {
-    title: 'Nest Minds International — Therapy in your own language, in Lisbon & online',
+    title: 'nestminds International — Therapy in your own language, in Lisbon & online',
     description:
       'Psychological support in English, Portuguese, Spanish and Italian, in Lisbon and online. For expats and international residents in Portugal. Request an appointment.',
   },
   suffix: 'International',
   nav: [
-    { label: 'Therapy', href: '#therapy' },
-    { label: 'Languages', href: '#languages' },
-    { label: 'Contact', href: '#contact' },
-    { label: 'Main website', href: '/' },
+    { label: T('Terapia', 'Therapy', 'Terapia'), href: '#therapy' },
+    { label: T('Idiomas', 'Languages', 'Idiomas'), href: '#languages' },
+    { label: T('Contacto', 'Contact', 'Contacto'), href: '#contact' },
+    { label: T('Site principal', 'Main website', 'Sitio principal'), href: '/' },
   ] as NavItem[],
   hero: {
-    eyebrow: 'Nest Minds International · Lisbon & online',
-    h1: 'Psychological support in your own language.',
-    text: 'Find a welcoming space to talk about what matters to you, whether you are living in Portugal, adapting to life abroad or simply looking for psychological support in a language you feel comfortable speaking.',
-    ctaPrimary: { label: 'Request an appointment', href: '#contact' },
-    ctaSecondary: { label: 'Explore our services', href: '#therapy' },
+    eyebrow: T(
+      'nestminds International · Lisboa e online',
+      'nestminds International · Lisbon & online',
+      'nestminds International · Lisboa y en línea',
+    ),
+    h1: T(
+      'Sessões de terapia em inglês, em Lisboa e online.',
+      'Therapy sessions in English, in Lisbon and online.',
+      'Sesiones de terapia en inglés, en Lisboa y en línea.',
+    ),
+    text: T(
+      'Um espaço acolhedor para falares sobre o que te importa, em inglês — pensado para expatriados e para quem vive longe do seu país. As sessões estão também disponíveis em português, espanhol e italiano.',
+      'A welcoming space to talk about what matters to you, in English — made for expats and anyone living away from home. Sessions are also available in Portuguese, Spanish and Italian.',
+      'Un espacio acogedor para hablar de lo que te importa, en inglés — pensado para expatriados y para quienes viven lejos de su país. Las sesiones también están disponibles en portugués, español e italiano.',
+    ),
+    ctaPrimary: { label: T('Pedir uma consulta', 'Request an appointment', 'Pedir una cita'), href: '#contact' },
+    ctaSecondary: { label: T('Ver os serviços', 'Explore our services', 'Ver los servicios'), href: '#therapy' },
   },
   support: {
-    title: 'How we can support you',
+    title: T('Como podemos ajudar', 'How we can support you', 'Cómo podemos ayudarte'),
     items: [
-      { icon: 'adult', title: 'Adults', text: 'Emotional wellbeing, anxiety, stress, relationships and life transitions.' },
-      { icon: 'child', title: 'Children & adolescents', text: 'Emotional development, adjustment and support for families.' },
-      { icon: 'globe', title: 'Living abroad', text: 'Adaptation, cultural transitions, loneliness and a sense of belonging.' },
+      {
+        icon: 'adult',
+        title: T('Adultos', 'Adults', 'Adultos'),
+        text: T(
+          'Bem-estar emocional, ansiedade, stress, relações e transições de vida.',
+          'Emotional wellbeing, anxiety, stress, relationships and life transitions.',
+          'Bienestar emocional, ansiedad, estrés, relaciones y transiciones vitales.',
+        ),
+      },
+      {
+        icon: 'child',
+        title: T('Crianças e adolescentes', 'Children & adolescents', 'Niños y adolescentes'),
+        text: T(
+          'Desenvolvimento emocional, adaptação e apoio às famílias.',
+          'Emotional development, adjustment and support for families.',
+          'Desarrollo emocional, adaptación y apoyo a las familias.',
+        ),
+      },
+      {
+        icon: 'globe',
+        title: T('Viver no estrangeiro', 'Living abroad', 'Vivir en el extranjero'),
+        text: T(
+          'Adaptação, transições culturais, solidão e sentido de pertença.',
+          'Adaptation, cultural transitions, loneliness and a sense of belonging.',
+          'Adaptación, transiciones culturales, soledad y sentido de pertenencia.',
+        ),
+      },
     ] as Card[],
   },
   languages: {
-    title: 'Choose your language · In person or online',
-    text: 'Sessions are available in Portuguese, English, Español and Italiano — in person in Lisbon and online, subject to availability and to the possibility of providing care at the client’s location.',
-    items: ['Português', 'English', 'Español', 'Italiano'],
+    title: T(
+      'Escolhe a tua língua · Presencial ou online',
+      'Choose your language · In person or online',
+      'Elige tu idioma · Presencial o en línea',
+    ),
+    text: T(
+      'As sessões estão disponíveis em português, inglês, espanhol e italiano — presencialmente em Lisboa e online, consoante a disponibilidade e a possibilidade de prestar apoio no local do cliente.',
+      'Sessions are available in Portuguese, English, Spanish and Italian — in person in Lisbon and online, subject to availability and to the possibility of providing care at the client’s location.',
+      'Las sesiones están disponibles en portugués, inglés, español e italiano — presencialmente en Lisboa y en línea, según la disponibilidad y la posibilidad de ofrecer atención en el lugar del cliente.',
+    ),
+    items: ['English', 'Português', 'Español', 'Italiano'],
     modes: [
-      { icon: 'pin', title: 'In person — Lisbon', text: 'At our practice in Lumiar.' },
-      { icon: 'laptop', title: 'Online', text: 'Video sessions, subject to eligibility by location.' },
+      {
+        icon: 'pin',
+        title: T('Presencial — Lisboa', 'In person — Lisbon', 'Presencial — Lisboa'),
+        text: T('No nosso espaço, no Lumiar.', 'At our practice in Lumiar.', 'En nuestro espacio, en Lumiar.'),
+      },
+      {
+        icon: 'laptop',
+        title: T('Online', 'Online', 'En línea'),
+        text: T(
+          'Sessões por vídeo, sujeitas a elegibilidade por localização.',
+          'Video sessions, subject to eligibility by location.',
+          'Sesiones por vídeo, sujetas a elegibilidad según la ubicación.',
+        ),
+      },
     ] as Card[],
   },
   about: {
-    title: 'About Nest Minds',
+    title: T('Sobre a nestminds', 'About nestminds', 'Sobre nestminds'),
     paras: [
-      'Nest Minds is a psychology project created by Inês, offering psychological care and mental-health initiatives for children, adolescents and adults.',
-      'We bring together professionals with complementary skills, with a particular dedication to neurodivergence and an individualised approach.',
-    ],
+      T(
+        'A nestminds é um projeto de psicologia criado pela Inês, que oferece acompanhamento psicológico e iniciativas de saúde mental para crianças, adolescentes e adultos.',
+        'nestminds is a psychology project created by Inês, offering psychological care and mental-health initiatives for children, adolescents and adults.',
+        'nestminds es un proyecto de psicología creado por Inês, que ofrece acompañamiento psicológico e iniciativas de salud mental para niños, adolescentes y adultos.',
+      ),
+      T(
+        'Reunimos profissionais com competências complementares, com particular dedicação à neurodivergência e uma abordagem individualizada.',
+        'We bring together professionals with complementary skills, with a particular dedication to neurodivergence and an individualised approach.',
+        'Reunimos a profesionales con competencias complementarias, con especial dedicación a la neurodivergencia y un enfoque individualizado.',
+      ),
+    ] as Tri[],
   },
   contact: {
-    title: 'Let’s find the right support for you.',
-    text: 'Send us a message and we’ll help you find an appointment in the language and format that suit you best.',
-    infoTitle: 'Information',
-    info: [
-      { label: 'In person', value: 'Praça Rainha Dona Filipa, 3, Lumiar, Lisbon' },
-      { label: 'Online', value: 'By appointment, subject to availability' },
-    ],
-    sensitive: 'This is a request for contact, not a clinical intake. Please do not include sensitive health information in this message.',
-    submit: 'Request an appointment',
+    title: T('Vamos encontrar o apoio certo para ti.', 'Let’s find the right support for you.', 'Encontremos el apoyo adecuado para ti.'),
+    text: T(
+      'Envia-nos uma mensagem e ajudamos-te a encontrar uma consulta na língua e no formato que melhor te servem.',
+      'Send us a message and we’ll help you find an appointment in the language and format that suit you best.',
+      'Envíanos un mensaje y te ayudaremos a encontrar una cita en el idioma y el formato que mejor se adapten a ti.',
+    ),
+    infoTitle: T('Informação', 'Information', 'Información'),
+    herePrefix: T('Estamos no', 'We’re at', 'Estamos en'),
+    hereSuffix: T(
+      ', no Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
+      ', in Lumiar — Praça Rainha Dona Filipa 3, Lisbon.',
+      ', en Lumiar — Praça Rainha Dona Filipa 3, Lisboa.',
+    ),
+    whatsappLabel: T('WhatsApp', 'WhatsApp', 'WhatsApp'),
+    phoneLabel: T('Telefone', 'Phone', 'Teléfono'),
+    emailLabel: T('E-mail', 'Email', 'Correo'),
+    onlineLabel: T('Online', 'Online', 'En línea'),
+    onlineValue: T('Mediante marcação e disponibilidade', 'By appointment, subject to availability', 'Mediante cita y disponibilidad'),
+    mapsCta: T('Ver no Google Maps ↗', 'View on Google Maps ↗', 'Ver en Google Maps ↗'),
+    sensitive: T(
+      'Este é um pedido de contacto, não uma recolha de historial clínico. Por favor, não inclua dados de saúde sensíveis nesta mensagem.',
+      'This is a contact request, not a clinical intake. Please don’t include sensitive health information in this message.',
+      'Esto es una solicitud de contacto, no una recogida de historial clínico. Por favor, no incluyas datos de salud sensibles en este mensaje.',
+    ),
+    submit: T('Pedir uma consulta', 'Request an appointment', 'Pedir una cita'),
     fields: [
-      { kind: 'text', name: 'name', label: 'Name', required: true },
-      { kind: 'email', name: 'email', label: 'Email', required: true },
-      { kind: 'select', name: 'language', label: 'Preferred language', required: true, options: ['English', 'Português', 'Español', 'Italiano'] },
-      { kind: 'select', name: 'preference', label: 'Appointment preference', required: true, options: ['In person — Lisbon', 'Online', 'Either'] },
-      { kind: 'textarea', name: 'message', label: 'Message', required: true },
+      { kind: 'text', name: 'name', label: T('Nome', 'Name', 'Nombre'), required: true },
+      { kind: 'email', name: 'email', label: T('E-mail', 'Email', 'Correo electrónico'), required: true },
+      {
+        kind: 'select', name: 'language', label: T('Língua preferida', 'Preferred language', 'Idioma preferido'), required: true,
+        options: [
+          { value: 'Português', t: T('Português', 'Portuguese', 'Portugués') },
+          { value: 'English', t: T('Inglês', 'English', 'Inglés') },
+          { value: 'Español', t: T('Espanhol', 'Spanish', 'Español') },
+          { value: 'Italiano', t: T('Italiano', 'Italian', 'Italiano') },
+        ],
+      },
+      {
+        kind: 'select', name: 'preference', label: T('Preferência de consulta', 'Appointment preference', 'Preferencia de cita'), required: true,
+        options: [
+          { value: 'Presencial — Lisboa', t: T('Presencial — Lisboa', 'In person — Lisbon', 'Presencial — Lisboa') },
+          { value: 'Online', t: T('Online', 'Online', 'En línea') },
+          { value: 'Indiferente', t: T('Indiferente', 'Either', 'Indistinto') },
+        ],
+      },
+      { kind: 'textarea', name: 'message', label: T('Mensagem', 'Message', 'Mensaje'), required: true },
     ] as FormField[],
   },
 };

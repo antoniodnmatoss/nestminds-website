@@ -126,6 +126,11 @@ section { padding: 72px 0; }
 .lang-switch a { text-decoration: none; padding: 6px 11px; font-size: 0.78rem; font-weight: 700; color: var(--color-charcoal-muted); text-transform: uppercase; }
 .lang-switch a[aria-current="true"] { background: var(--color-sage); color: var(--color-white); }
 
+/* Seletor de idioma PT/EN/ES (padrão nestspaces) */
+.lang-toggle { display: inline-flex; border: 1px solid var(--color-border); border-radius: 999px; overflow: hidden; flex: none; }
+.lang-btn { background: none; border: none; padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--color-charcoal-muted); font-family: var(--font-body); }
+.lang-btn.active { background: var(--color-sage); color: var(--color-white); }
+
 .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; border: none; background: none; cursor: pointer; }
 .nav-toggle span { display: block; height: 2px; width: 24px; background: var(--color-charcoal); margin: 0 auto; transition: transform var(--transition), opacity var(--transition); }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -156,6 +161,11 @@ section { padding: 72px 0; }
   color: var(--color-charcoal-muted); background: rgba(255,255,255,0.85); padding: 6px 10px; border-radius: var(--radius-sm);
 }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; } }
+
+/* Fotos reais em caixas .hero-visual (padrão portado do nestspaces) */
+.hero-visual.has-photo { padding: 0; }
+.hero-visual img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-visual.tall { min-height: 440px; }
 
 .page-head { padding: 64px 0 44px; background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-dark) 100%); text-align: center; }
 .page-head .container { max-width: 760px; }
@@ -229,6 +239,26 @@ section { padding: 72px 0; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 0.82rem; color: rgba(255,255,255,0.5); }
 .footer-bottom a { color: rgba(255,255,255,0.5); text-decoration: underline; }
 .footer-bottom a:hover { color: var(--color-white); }
+
+/* Footer: contacto com ícones (padrão nestspaces) */
+.footer-top { margin-bottom: 32px; }
+.footer-contact { margin-bottom: 32px; }
+.footer-links .fc { display: inline-flex; align-items: center; gap: 9px; }
+.footer-links .fc svg { width: 15px; height: 15px; flex: none; opacity: 0.8; }
+
+/* WhatsApp */
+.btn-whatsapp { background: #25D366; color: #fff; border-color: #25D366; }
+.btn-whatsapp:hover { background: #1EB855; color: #fff; }
+.wa-float {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: transform var(--transition);
+}
+.wa-float:hover { transform: scale(1.08); color: #fff; }
+.wa-float svg { width: 30px; height: 30px; display: block; }
+@media (max-width: 560px) { .wa-float { width: 52px; height: 52px; bottom: 16px; right: 16px; } }
 
 /* Utility */
 .text-center { text-align: center; }

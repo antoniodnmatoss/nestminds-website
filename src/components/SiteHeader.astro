@@ -1,12 +1,14 @@
 ---
 // Cabeçalho reutilizável. Logótipo + navegação própria por vertente.
 // `suffix` distingue Corporate / International no wordmark.
+// Navegação trilingue (data-pt/en/es) + seletor de idioma PT/EN/ES.
 import type { NavItem } from '../content/v1';
+import { tri } from '../lib/i18n';
 interface Props { nav: NavItem[]; suffix?: string; homeHref?: string }
 const { nav, suffix, homeHref = '/' } = Astro.props;
 ---
 <header class="site-header">
-  <nav class="nav" aria-label="Nest Minds">
+  <nav class="nav" aria-label="nestminds">
     <a class="nav-logo" href={homeHref}>
       <img src="/nestminds-symbol.png" alt="" width="40" height="40" />
       <span class="wordmark"><span class="wm-nest">nest</span><span class="wm-minds">minds</span>{suffix && <span class="wm-suffix">{suffix}</span>}</span>
@@ -19,10 +21,15 @@ const { nav, suffix, homeHref = '/' } = Astro.props;
               href={item.href}
               target={item.newTab ? '_blank' : undefined}
               rel={item.newTab ? 'noopener' : undefined}
-            >{item.label}{item.newTab && <span class="nav-ext" aria-hidden="true">↗</span>}</a>
+            ><span {...tri(item.label)}>{item.label.pt}</span>{item.newTab && <span class="nav-ext" aria-hidden="true"> ↗</span>}</a>
           </li>
         ))}
       </ul>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button class="lang-btn active" type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+        <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
       <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>

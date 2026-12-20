@@ -6,6 +6,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
 import { settings } from '../data/settings';
 import { home as c } from '../content/v1';
+import { tri } from '../lib/i18n';
 ---
 <Page lang={c.lang} title={c.meta.title} description={c.meta.description}>
   <SiteHeader nav={c.nav} />
@@ -15,16 +16,16 @@ import { home as c } from '../content/v1';
     <section id="nestminds" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">{c.hero.eyebrow}</span>
-          <h1>{c.hero.h1}</h1>
-          <p>{c.hero.text}</p>
+          <span class="eyebrow" {...tri(c.hero.eyebrow)}>{c.hero.eyebrow.pt}</span>
+          <h1 {...tri(c.hero.h1)}>{c.hero.h1.pt}</h1>
+          <p {...tri(c.hero.text)}>{c.hero.text.pt}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href={c.hero.ctaPrimary.href}>{c.hero.ctaPrimary.label}</a>
-            <a class="btn btn-secondary" href={c.hero.ctaSecondary.href}>{c.hero.ctaSecondary.label}</a>
+            <a class="btn btn-primary" href={c.hero.ctaPrimary.href} {...tri(c.hero.ctaPrimary.label)}>{c.hero.ctaPrimary.label.pt}</a>
+            <a class="btn btn-secondary" href={c.hero.ctaSecondary.href} {...tri(c.hero.ctaSecondary.label)}>{c.hero.ctaSecondary.label.pt}</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="/nestminds-symbol.png" alt="" width="220" height="215" />
+        <div class="hero-visual has-photo tall">
+          <img class="photo" src="/nest-and-spaces.jpg" alt="Peluches nas cores da nestminds" width="675" height="900" />
         </div>
       </div>
     </section>
@@ -32,23 +33,17 @@ import { home as c } from '../content/v1';
     <!-- 2. SOBRE NÓS -->
     <section id="sobre" class="section-alt">
       <div class="container">
-        <div class="section-head">
-          <h2>{c.sobre.title}</h2>
-        </div>
-        <div class="sobre-grid">
-          <div class="sobre-text">
-            {c.sobre.paras.map((p) => <p>{p}</p>)}
+        <div class="founder-layout">
+          <div class="founder-media">
+            <img class="founder-photo" src="/founder.jpg" alt="Inês — fundadora da nestminds"
+                 width="600" height="600" />
+            <p class="founder-caption" {...tri(c.sobre.founder.title)}>{c.sobre.founder.title.pt}</p>
           </div>
-          <article class="founder card">
-            <div class="founder-photo" aria-hidden="true">
-              <Icon name="adult" />
-              <span class="placeholder-note">Fotografia a adicionar</span>
-            </div>
-            <div>
-              <h3>{c.sobre.founder.title}</h3>
-              <p class="notice">{c.sobre.founder.bioPending}</p>
-            </div>
-          </article>
+          <div class="founder-copy">
+            <h2 {...tri(c.sobre.title)}>{c.sobre.title.pt}</h2>
+            {c.sobre.paras.map((p) => <p {...tri(p)}>{p.pt}</p>)}
+            <p class="founder-manifesto" {...tri(c.sobre.manifesto)}>{c.sobre.manifesto.pt}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -57,23 +52,23 @@ import { home as c } from '../content/v1';
     <section id="especialidades">
       <div class="container">
         <div class="section-head">
-          <h2>{c.especialidades.title}</h2>
-          <p>{c.especialidades.intro}</p>
+          <h2 {...tri(c.especialidades.title)}>{c.especialidades.title.pt}</h2>
+          <p {...tri(c.especialidades.intro)}>{c.especialidades.intro.pt}</p>
         </div>
         <div class="grid grid-3">
           {c.especialidades.cards.map((it) => (
             <article class={`card ${it.featured ? 'card-featured' : ''}`}>
               <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
+              <h3 {...tri(it.title)}>{it.title.pt}</h3>
+              <p {...tri(it.text)}>{it.text.pt}</p>
             </article>
           ))}
           {c.especialidades.linkCards.map((it) => (
             <a class="card card-link card-vertente" href={it.href} target="_blank" rel="noopener">
               <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{it.title} <span class="nav-ext" aria-hidden="true">↗</span></h3>
-              <p>{it.text}</p>
-              <span class="card-cta">{it.cta} →</span>
+              <h3><span {...tri(it.title)}>{it.title.pt}</span> <span class="nav-ext" aria-hidden="true">↗</span></h3>
+              <p {...tri(it.text)}>{it.text.pt}</p>
+              <span class="card-cta"><span {...tri(it.cta)}>{it.cta.pt}</span> →</span>
             </a>
           ))}
         </div>
@@ -84,22 +79,26 @@ import { home as c } from '../content/v1';
     <section id="contacto" class="section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>{c.contacto.title}</h2>
-          <p>{c.contacto.text}</p>
+          <h2 {...tri(c.contacto.title)}>{c.contacto.title.pt}</h2>
+          <p {...tri(c.contacto.text)}>{c.contacto.text.pt}</p>
         </div>
         <div class="contact-grid">
           <div class="contact-info">
-            <h3>{c.contacto.infoTitle}</h3>
+            <h3 {...tri(c.contacto.infoTitle)}>{c.contacto.infoTitle.pt}</h3>
+            <p class="contact-here">
+              <span {...tri(c.contacto.herePrefix)}>{c.contacto.herePrefix.pt}</span>{' '}
+              <a href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span {...tri(c.contacto.hereSuffix)}>{c.contacto.hereSuffix.pt}</span>
+            </p>
             <ul class="info-list">
-              {c.contacto.info.map((i) => (
-                <li><strong>{i.label}:</strong> {i.value}</li>
-              ))}
-              <li class="notice">Email e telefone: a confirmar.</li>
+              <li><strong {...tri(c.contacto.whatsappLabel)}>{c.contacto.whatsappLabel.pt}</strong>: <a href={settings.whatsappUrl} target="_blank" rel="noopener">{settings.whatsappDisplay}</a></li>
+              <li><strong {...tri(c.contacto.phoneLabel)}>{c.contacto.phoneLabel.pt}</strong>: <a href={settings.phoneTel}>{settings.phone}</a></li>
+              <li><strong {...tri(c.contacto.emailLabel)}>{c.contacto.emailLabel.pt}</strong>: <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+              <li><strong {...tri(c.contacto.onlineLabel)}>{c.contacto.onlineLabel.pt}</strong>: <span {...tri(c.contacto.onlineValue)}>{c.contacto.onlineValue.pt}</span></li>
             </ul>
-            <a class="btn btn-secondary" href={settings.address.mapsUrl} target="_blank" rel="noopener">Ver no Google Maps ↗</a>
+            <a class="btn btn-secondary" href={settings.address.mapsUrl} target="_blank" rel="noopener" {...tri(c.contacto.mapsCta)}>{c.contacto.mapsCta.pt}</a>
           </div>
           <div class="contact-form">
-            <ContactForm origin="clinical" lang="pt" submit={c.contacto.submit}
+            <ContactForm origin="clinical" submit={c.contacto.submit}
                          fields={c.contacto.fields} sensitive={c.contacto.sensitive} />
           </div>
         </div>
@@ -107,28 +106,40 @@ import { home as c } from '../content/v1';
     </section>
 
   </main>
-  <SiteFooter lang="pt" />
+  <SiteFooter />
 </Page>
 
 <style>
-  .hero-visual { background: var(--color-sage-light); border: 1px solid var(--color-border); }
-  .hero-visual img { width: min(220px, 60%); height: auto; }
-  .sobre-grid { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
-  .founder { display: grid; gap: 18px; }
+  /* Hero: enquadramento da foto dentro da caixa */
+  .hero-visual img.photo { object-position: center 42%; }
+
+  /* Sobre nós — layout de fundadora (foto limpa) */
+  .founder-layout { display: grid; gap: 36px; grid-template-columns: 1fr; align-items: center; }
+  .founder-media { width: 100%; max-width: 280px; margin: 0 auto; }
   .founder-photo {
-    position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-sm);
-    background: var(--color-sage-light); border: 1px solid var(--color-border);
-    display: flex; align-items: center; justify-content: center; color: var(--color-sage-dark);
+    display: block; width: 100%; height: auto;
+    border-radius: var(--radius);
   }
-  .founder-photo svg { width: 48px; height: 48px; }
+  .founder-caption {
+    font-family: var(--font-heading); font-weight: 600; color: var(--color-charcoal);
+    font-size: 1.05rem; margin: 14px 0 0; text-align: center;
+  }
+  .founder-manifesto {
+    margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--color-border);
+    font-family: var(--font-heading); font-weight: 500;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.32;
+    color: var(--color-terracotta-dark); text-align: center;
+  }
   .card-featured { border-color: var(--color-terracotta); box-shadow: inset 0 3px 0 var(--color-terracotta); }
   .card-vertente { background: var(--color-sage-light); border-color: var(--color-sage); }
   .card-cta { display: inline-block; margin-top: 12px; color: var(--color-sage-dark); font-weight: 600; }
   .contact-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  .contact-here { color: var(--color-charcoal-muted); }
   .info-list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
   .info-list li { color: var(--color-charcoal-muted); }
   @media (min-width: 860px) {
-    .sobre-grid { grid-template-columns: 1.4fr 1fr; }
+    .founder-layout { grid-template-columns: 300px 1fr; gap: 48px; }
+    .founder-media { margin: 0; }
     .contact-grid { grid-template-columns: 1fr 1.2fr; }
   }
 </style>

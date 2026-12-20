@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
 import { corporate as c } from '../content/v1';
+import { tri } from '../lib/i18n';
 ---
 <Page lang={c.lang} title={c.meta.title} description={c.meta.description}>
   <SiteHeader nav={c.nav} suffix={c.suffix} />
@@ -13,12 +14,12 @@ import { corporate as c } from '../content/v1';
     <!-- HERO -->
     <section class="page-head">
       <div class="container">
-        <span class="eyebrow">{c.hero.eyebrow}</span>
-        <h1>{c.hero.h1}</h1>
-        <p class="lead">{c.hero.text}</p>
+        <span class="eyebrow" {...tri(c.hero.eyebrow)}>{c.hero.eyebrow.pt}</span>
+        <h1 {...tri(c.hero.h1)}>{c.hero.h1.pt}</h1>
+        <p class="lead" {...tri(c.hero.text)}>{c.hero.text.pt}</p>
         <div class="hero-actions" style="justify-content:center;">
-          <a class="btn btn-primary" href={c.hero.ctaPrimary.href}>{c.hero.ctaPrimary.label}</a>
-          <a class="btn btn-secondary" href={c.hero.ctaSecondary.href}>{c.hero.ctaSecondary.label}</a>
+          <a class="btn btn-primary" href={c.hero.ctaPrimary.href} {...tri(c.hero.ctaPrimary.label)}>{c.hero.ctaPrimary.label.pt}</a>
+          <a class="btn btn-secondary" href={c.hero.ctaSecondary.href} {...tri(c.hero.ctaSecondary.label)}>{c.hero.ctaSecondary.label.pt}</a>
         </div>
       </div>
     </section>
@@ -26,13 +27,13 @@ import { corporate as c } from '../content/v1';
     <!-- SERVIÇOS -->
     <section id="servicos">
       <div class="container">
-        <div class="section-head"><h2>{c.servicos.title}</h2></div>
+        <div class="section-head"><h2 {...tri(c.servicos.title)}>{c.servicos.title.pt}</h2></div>
         <div class="grid grid-2">
           {c.servicos.items.map((it) => (
             <article class="card">
               <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
+              <h3 {...tri(it.title)}>{it.title.pt}</h3>
+              <p {...tri(it.text)}>{it.text.pt}</p>
             </article>
           ))}
         </div>
@@ -42,13 +43,13 @@ import { corporate as c } from '../content/v1';
     <!-- PARA QUEM -->
     <section id="paraquem" class="section-alt">
       <div class="container">
-        <div class="section-head"><h2>{c.paraQuem.title}</h2></div>
+        <div class="section-head"><h2 {...tri(c.paraQuem.title)}>{c.paraQuem.title.pt}</h2></div>
         <div class="grid grid-3">
           {c.paraQuem.items.map((it) => (
             <article class="card">
               <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
+              <h3 {...tri(it.title)}>{it.title.pt}</h3>
+              <p {...tri(it.text)}>{it.text.pt}</p>
             </article>
           ))}
         </div>
@@ -58,8 +59,8 @@ import { corporate as c } from '../content/v1';
     <!-- QUEM SOMOS -->
     <section id="quemsomos">
       <div class="container narrow">
-        <div class="section-head"><h2>{c.quemSomos.title}</h2></div>
-        {c.quemSomos.paras.map((p) => <p class="prose">{p}</p>)}
+        <div class="section-head"><h2 {...tri(c.quemSomos.title)}>{c.quemSomos.title.pt}</h2></div>
+        {c.quemSomos.paras.map((p) => <p class="prose" {...tri(p)}>{p.pt}</p>)}
       </div>
     </section>
 
@@ -67,15 +68,15 @@ import { corporate as c } from '../content/v1';
     <section id="contacto" class="section-alt">
       <div class="container narrow">
         <div class="section-head">
-          <h2>{c.contacto.title}</h2>
-          <p>{c.contacto.text}</p>
+          <h2 {...tri(c.contacto.title)}>{c.contacto.title.pt}</h2>
+          <p {...tri(c.contacto.text)}>{c.contacto.text.pt}</p>
         </div>
-        <ContactForm origin="corporate" lang="pt" submit={c.contacto.submit} fields={c.contacto.fields} />
+        <ContactForm origin="corporate" submit={c.contacto.submit} fields={c.contacto.fields} />
       </div>
     </section>
 
   </main>
-  <SiteFooter lang="pt" suffix={c.suffix} />
+  <SiteFooter suffix={c.suffix} />
 </Page>
 
 <style>

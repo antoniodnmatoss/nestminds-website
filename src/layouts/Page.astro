@@ -1,6 +1,7 @@
 ---
 // Layout base da V1 — head + body. Header e Footer são incluídos por cada
-// página (navegação própria por vertente).
+// página (navegação própria por vertente). Inclui o seletor de idioma
+// (PT/EN/ES, padrão do nestspaces) e o botão flutuante de WhatsApp.
 import '../styles/global.css';
 import { settings } from '../data/settings';
 interface Props { lang: string; title: string; description: string }
@@ -32,7 +33,56 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <a class="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : 'Saltar para o conteúdo'}</a>
+    <a class="skip-link" href="#main" data-pt="Saltar para o conteúdo" data-en="Skip to content" data-es="Saltar al contenido">Saltar para o conteúdo</a>
     <slot />
+    <a class="wa-float" href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.4 31.6l7.9-2.1c2.3 1.2 4.9 1.9 7.7 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.4-2.2-2.1-4.7-2.1-7.2C2.7 8.6 8.6 2.7 16 2.7c3.6 0 6.9 1.4 9.4 3.9 2.5 2.5 3.9 5.8 3.9 9.4 0 7.4-5.9 13.3-13.3 13.3zm8.2-9.9c-.4-.2-2.6-1.3-3-1.5-.4-.1-.7-.2-1 .2-.3.4-1.1 1.5-1.4 1.8-.3.2-.5.3-.9.1-.4-.2-1.9-.7-3.6-2.2-1.3-1.2-2.2-2.6-2.5-3-.3-.4 0-.7.2-.9.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-1-2.4-1.4-3.3-.4-.9-.7-.7-1-.8h-.8c-.3 0-.7.1-1.1.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.3c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.7.2.8-.1 2.6-1.1 3-2.1.4-1 .4-1.9.3-2.1-.1-.2-.4-.3-.8-.5z"/></svg>
+    </a>
+    <script>
+      // Seletor de idioma PT/EN/ES (padrão portado do nestspaces).
+      const STORAGE_KEY = 'nestminds-lang';
+      const DEFAULT_LANG = 'pt';
+      const SUPPORTED = ['pt', 'en', 'es'];
+      const HTML_LANG: Record<string, string> = { pt: 'pt-PT', en: 'en', es: 'es-ES' };
+      const ok = (l: string | null): l is string => !!l && SUPPORTED.includes(l);
+
+      function stored(): string | null {
+        try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+      }
+      function urlLang(): string | null {
+        try { return new URLSearchParams(location.search).get('lang'); } catch { return null; }
+      }
+      function syncUrl(lang: string) {
+        try {
+          const url = new URL(location.href);
+          if (lang === DEFAULT_LANG) url.searchParams.delete('lang');
+          else url.searchParams.set('lang', lang);
+          history.replaceState(null, '', url);
+        } catch { /* ignore */ }
+      }
+      function apply(lang: string) {
+        if (!ok(lang)) lang = DEFAULT_LANG;
+        document.documentElement.lang = HTML_LANG[lang] || lang;
+        document.querySelectorAll('[data-' + lang + ']').forEach((el) => {
+          const v = el.getAttribute('data-' + lang);
+          if (v !== null) el.textContent = v;
+        });
+        document.querySelectorAll('[data-' + lang + '-placeholder]').forEach((el) => {
+          const v = el.getAttribute('data-' + lang + '-placeholder');
+          if (v !== null) el.setAttribute('placeholder', v);
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-set-lang') === lang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* ignore */ }
+        syncUrl(lang);
+      }
+      apply((ok(urlLang()) && urlLang()) || (ok(stored()) && stored()) || DEFAULT_LANG);
+      document.querySelectorAll('.lang-btn').forEach((btn) =>
+        btn.addEventListener('click', () => apply(btn.getAttribute('data-set-lang') || DEFAULT_LANG)),
+      );
+    </script>
   </body>
 </html>

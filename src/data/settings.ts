@@ -7,14 +7,21 @@
 export const TODO = 'TODO_VERIFY';
 
 export const settings = {
-  brand: 'Nest Minds',
+  brand: 'nestminds',
   legalEntity: 'PsiNest, Lda.',
   siteUrl: 'https://nestminds-website.vercel.app', // → https://nestminds.pt quando ativar
 
-  // --- Contactos (POR CONFIRMAR antes de publicar) ---
-  email: TODO,          // alias geral@nestminds.pt ainda por gerar
-  phone: TODO,          // não assumir o nº do nestspaces sem confirmação
-  whatsapp: TODO,
+  // --- Contactos ---
+  email: 'geral@nestminds.pt',            // confirmado pelo utilizador
+  // Telefone: confirmado pelo utilizador = mesmo número do WhatsApp.
+  phone: '+351 917 985 234',
+  phoneTel: 'tel:+351917985234',
+  // WhatsApp: confirmado pelo utilizador = mesmo número do nestspaces.
+  whatsapp: '351917985234',
+  whatsappDisplay: '+351 917 985 234',
+  whatsappUrl: 'https://wa.me/351917985234',
+  // Link para o site do nestspaces (a NestMinds funciona no espaço nestspaces).
+  nestspacesUrl: 'https://nestspaces.pt',
   address: {
     // Confirmado pelo utilizador: mesma morada do nestspaces.
     line: 'Praça Rainha Dona Filipa 3',
@@ -28,7 +35,7 @@ export const settings = {
   // --- Formulários ---
   // Web3Forms: colar a access key quando existir; enquanto for null, o
   // formulário mostra-se mas o envio real fica assinalado como pendente.
-  web3formsKey: null as string | null,
+  web3formsKey: 'b7f747ca-f752-4c95-8323-4785d51d914e' as string | null,
 
   // --- Dados legais (POR CONFIRMAR) ---
   nipc: TODO,
@@ -36,7 +43,7 @@ export const settings = {
 
   // Pré-lançamento: noindex global até revisão clínica + domínio nestminds.pt.
   // Pôr a false no lançamento real para permitir indexação.
-  preLaunchNoindex: true,
+  preLaunchNoindex: false,
 
   // --- Feature flags: só ligar quando houver conteúdo/validação real ---
   flags: {
