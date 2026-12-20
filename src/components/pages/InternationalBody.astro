@@ -33,8 +33,8 @@ const policyHref = localePath('privacidade', lang);
     </section>
 
     <div class="container">
-      <img class="page-banner" src="/international.jpg" width="1100" height="734" loading="lazy"
-           alt={L(T('Duas pessoas em conversa num café', 'Two people in conversation at a café', 'Dos personas conversando en una cafetería'))} />
+      <img class="page-banner" src="/lisbon.jpg" width="1100" height="739" loading="lazy"
+           alt={L(T('Elétrico 28 numa rua de Lisboa', 'Tram 28 on a Lisbon street', 'Tranvía 28 en una calle de Lisboa'))} />
     </div>
 
     <section id="therapy">
@@ -58,6 +58,9 @@ const policyHref = localePath('privacidade', lang);
           <h2>{L(c.languages.title)}</h2>
           <p>{L(c.languages.text)}</p>
         </div>
+        <img class="page-banner" src="/international.jpg" width="1100" height="734" loading="lazy"
+             style="margin-bottom:32px;"
+             alt={L(T('Duas pessoas em conversa num café', 'Two people in conversation at a café', 'Dos personas conversando en una cafetería'))} />
         <div class="lang-choices" role="group" aria-label={L(c.languages.title)}>
           {c.languages.items.map((l) => (
             <button type="button" class="lang-choice" data-value={l} aria-pressed="false">{l}</button>

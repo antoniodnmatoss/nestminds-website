@@ -108,9 +108,9 @@ export const home = {
     ] as Tri[],
     // Frase-manifesto destacada (laranja).
     manifesto: T(
-      'Na nestminds, não procuramos que todas as pessoas se adaptem à mesma forma de viver. Procuramos compreender cada pessoa e ajudá-la a encontrar caminhos que façam sentido para si.',
-      'At nestminds, we don’t expect everyone to adapt to the same way of living. We seek to understand each person and help them find paths that make sense for them.',
-      'En nestminds, no buscamos que todas las personas se adapten a la misma forma de vivir. Buscamos comprender a cada persona y ayudarla a encontrar caminos que tengan sentido para ella.',
+      'Não há uma só forma de viver. Ajudamos-te a encontrar a tua.',
+      'There isn’t one way to live. We help you find yours.',
+      'No hay una sola forma de vivir. Te ayudamos a encontrar la tuya.',
     ),
     founder: {
       // Legenda com o nome como ligação ao LinkedIn (item ajustado por António).

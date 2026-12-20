@@ -284,9 +284,10 @@ section { padding: 72px 0; }
   border-radius: 4px;
 }
 
-/* Menção à marca nestspaces: laranja do nestspaces + bold */
-.nestspaces { color: var(--color-terracotta); font-weight: 700; }
+/* Menção às marcas: laranja do nestspaces + bold */
+.nestspaces, .brand { color: var(--color-terracotta); font-weight: 700; }
 a.nestspaces:hover { color: var(--color-terracotta-dark); }
+.brand { font-style: inherit; }
 
 /* Utility */
 .text-center { text-align: center; }
