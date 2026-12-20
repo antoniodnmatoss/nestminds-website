@@ -160,13 +160,13 @@ const policyHref = localePath('privacidade', lang);
   @media (min-width: 900px) { .esp-grid { grid-template-columns: repeat(3, 1fr); } }
   .esp-card { perspective: 1200px; height: 270px; border-radius: var(--radius); }
   .esp-card:focus-visible { outline: 3px solid var(--color-charcoal); outline-offset: 3px; }
-  .flip-in { position: relative; width: 100%; height: 100%; transition: transform 0.55s ease; transform-style: preserve-3d; }
-  .esp-card:hover .flip-in, .esp-card:focus-within .flip-in { transform: rotateY(180deg); }
-  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--color-border); }
+  .flip-in { position: relative; width: 100%; height: 100%; transition: transform 0.55s ease; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+  .esp-card:hover .flip-in, .esp-card:focus-within .flip-in { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--color-border); }
   .front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,39,36,0) 38%, rgba(43,39,36,0.78) 100%); }
   .front-title { position: absolute; left: 20px; bottom: 18px; z-index: 2; color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; }
-  .back { background: var(--color-white); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; padding: 24px; }
+  .back { background: var(--color-white); -webkit-transform: rotateY(180deg); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; padding: 24px; }
   .back h3 { color: var(--color-sage-dark); margin: 0 0 8px; font-size: 1.3rem; }
   .back p { color: var(--color-charcoal-muted); font-size: 0.95rem; line-height: 1.55; margin: 0; }
   .esp-links { margin-top: 24px; }
