@@ -55,7 +55,8 @@ const skip = pick(T('Saltar para o conteúdo', 'Skip to content', 'Saltar al con
       // sem tocar no logótipo (wordmark), links do seletor, inputs ou scripts.
       (() => {
         const SKIP = 'script,style,.wordmark,.brand,.lang-toggle,input,textarea,select,[contenteditable]';
-        const rx = /nestminds/gi;
+        // Só a palavra isolada (não dentro de emails/domínios como geral@nestminds.pt).
+        const rx = /(?<![\w@./-])nestminds(?![\w@./-])/gi;
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
           acceptNode(node) {
             const v = node.nodeValue || '';

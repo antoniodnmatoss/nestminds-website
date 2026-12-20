@@ -175,15 +175,6 @@ export const home = {
         ),
       },
       {
-        icon: 'ageing',
-        title: T('Envelhecimento', 'Ageing', 'Envejecimiento'),
-        text: T(
-          'Acompanhamento psicológico na terceira idade, apoiando a adaptação às mudanças desta fase e a qualidade de vida.',
-          'Psychological support in later life, helping people adapt to the changes of this stage and sustain quality of life.',
-          'Acompañamiento psicológico en la tercera edad, apoyando la adaptación a los cambios de esta etapa y la calidad de vida.',
-        ),
-      },
-      {
         icon: 'couple',
         title: T('Terapia de casal', 'Couples therapy', 'Terapia de pareja'),
         text: T(
