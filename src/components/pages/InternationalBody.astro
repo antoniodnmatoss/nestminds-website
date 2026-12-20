@@ -1,0 +1,148 @@
+---
+// International, por idioma. EN foca inglês; ES destaca espanhol (item 25/26).
+// Secção de idiomas = escolhas que preenchem #international-language (item 27).
+import Page from '../../layouts/Page.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import ContactForm from '../ContactForm.astro';
+import MapEmbed from '../MapEmbed.astro';
+import Icon from '../Icon.astro';
+import { settings } from '../../data/settings';
+import { international as c, common } from '../../content/v1';
+import { pick, type Lang } from '../../lib/i18n';
+import { localePath } from '../../lib/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
+const policyHref = localePath('privacidade', lang);
+---
+<Page lang={lang} area="international" title={L(c.meta.title)} description={L(c.meta.description)}>
+  <SiteHeader nav={c.nav} lang={lang} area="international" suffix={c.suffix} />
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">{L(c.hero.eyebrow)}</span>
+        <h1>{L(c.hero.h1)}</h1>
+        <p class="lead">{L(c.hero.text)}</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href={c.hero.ctaPrimary.href}>{L(c.hero.ctaPrimary.label)}</a>
+          <a class="btn btn-secondary" href={c.hero.ctaSecondary.href}>{L(c.hero.ctaSecondary.label)}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="therapy">
+      <div class="container">
+        <div class="section-head"><h2>{L(c.support.title)}</h2></div>
+        <div class="grid grid-3">
+          {c.support.items.map((it) => (
+            <article class="card">
+              <div class="card-icon"><Icon name={it.icon} /></div>
+              <h3>{L(it.title)}</h3>
+              <p>{L(it.text)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>{L(c.languages.title)}</h2>
+          <p>{L(c.languages.text)}</p>
+        </div>
+        <div class="lang-choices" role="group" aria-label={L(c.languages.title)}>
+          {c.languages.items.map((l) => (
+            <button type="button" class="lang-choice" data-value={l} aria-pressed="false">{l}</button>
+          ))}
+        </div>
+        <div class="feature-list two">
+          {c.languages.modes.map((m) => (
+            <div class="feature">
+              <div class="card-icon"><Icon name={m.icon} /></div>
+              <div><h3>{L(m.title)}</h3><p>{L(m.text)}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container narrow">
+        <div class="section-head"><h2>{L(c.about.title)}</h2></div>
+        {c.about.paras.map((p) => <p class="prose">{L(p)}</p>)}
+      </div>
+    </section>
+
+    <section id="contact" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>{L(c.contact.title)}</h2>
+          <p>{L(c.contact.text)}</p>
+        </div>
+        <p class="price-line">{L(common.priceLine)}</p>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-here">
+              <span>{L(c.contact.herePrefix)}</span>{' '}
+              <a href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span>{L(c.contact.hereSuffix)}</span>
+            </p>
+            <ul class="info-list">
+              <li><strong>{L(c.contact.whatsappLabel)}</strong>: <a href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label={`WhatsApp: ${settings.whatsappDisplay}`}>{settings.whatsappDisplay}</a></li>
+              <li><strong>{L(c.contact.phoneLabel)}</strong>: <a href={settings.phoneTel} aria-label={`${L(c.contact.phoneLabel)}: ${settings.phone}`}>{settings.phone}</a></li>
+              <li><strong>{L(c.contact.emailLabel)}</strong>: <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+              <li><strong>{L(c.contact.onlineLabel)}</strong>: <span>{L(c.contact.onlineValue)}</span></li>
+            </ul>
+            <MapEmbed lang={lang} />
+          </div>
+          <div class="contact-form">
+            <ContactForm origin="international" lang={lang} submit={c.contact.submit} fields={c.contact.fields}
+                         note={common.privacyNote} policyHref={policyHref} policyLabel={common.policyLinkText} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <SiteFooter lang={lang} suffix={c.suffix} />
+</Page>
+
+<script>
+  // Item 27: as 4 línguas de consulta preenchem o campo #international-language (valor real) e levam a #contact.
+  const sel = document.getElementById('international-language') as HTMLSelectElement | null;
+  const choices = Array.from(document.querySelectorAll('.lang-choice')) as HTMLElement[];
+  const mark = () => choices.forEach((b) => {
+    const on = !!sel && b.dataset.value === sel.value;
+    b.classList.toggle('is-selected', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  choices.forEach((b) => b.addEventListener('click', () => {
+    if (sel) sel.value = b.dataset.value || '';
+    mark();
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => sel?.focus({ preventScroll: true }), 450);
+  }));
+  sel?.addEventListener('change', mark);
+  mark();
+</script>
+
+<style>
+  .container.narrow { max-width: 760px; }
+  .prose { max-width: 68ch; margin: 0 auto; text-align: center; }
+  .lang-choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 auto 32px; }
+  .lang-choice {
+    background: var(--color-white); border: 1px solid var(--color-sage); color: var(--color-sage-dark);
+    font-weight: 600; font-family: var(--font-body); padding: 9px 18px; border-radius: 999px; cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+  }
+  .lang-choice:hover { background: var(--color-sage-light); }
+  .lang-choice.is-selected { background: var(--color-sage-dark); color: var(--color-white); border-color: var(--color-sage-dark); }
+  .price-line { text-align: center; font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; color: var(--color-sage-dark); margin: -20px 0 32px; }
+  .contact-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  .contact-here { color: var(--color-charcoal-muted); }
+  .info-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 10px; }
+  .info-list li { color: var(--color-charcoal-muted); }
+  @media (min-width: 860px) { .contact-grid { grid-template-columns: 1fr 1.2fr; } }
+</style>

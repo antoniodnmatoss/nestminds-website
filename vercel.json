@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/" },
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "es" }], "destination": "/es/" },
+    { "source": "/international", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/international" },
+    { "source": "/international", "has": [{ "type": "query", "key": "lang", "value": "es" }], "destination": "/es/international" },
+    { "source": "/corporate", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/corporate" },
+    { "source": "/corporate", "has": [{ "type": "query", "key": "lang", "value": "es" }], "destination": "/es/corporate" },
+    { "source": "/privacidade", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/privacidade" },
+    { "source": "/privacidade", "has": [{ "type": "query", "key": "lang", "value": "es" }], "destination": "/es/privacidade" }
+  ]
+}

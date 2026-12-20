@@ -1,0 +1,172 @@
+---
+// Página geral (home), por idioma. Ordem (item 13–15):
+// 1 Abertura · 2 Áreas de apoio · 3 Sobre nós · 4 Preço+contactos · 5 Rodapé.
+import Page from '../../layouts/Page.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import ContactForm from '../ContactForm.astro';
+import MapEmbed from '../MapEmbed.astro';
+import Icon from '../Icon.astro';
+import { settings } from '../../data/settings';
+import { home as c, common } from '../../content/v1';
+import { T, pick, type Lang } from '../../lib/i18n';
+import { localePath } from '../../lib/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
+const officeAlt = L(T(
+  'Gabinete de consulta no Lumiar com sofá e poltrona',
+  'Consultation room in Lumiar with a sofa and armchair',
+  'Gabinete de consulta en Lumiar con sofá y sillón',
+));
+const policyHref = localePath('privacidade', lang);
+---
+<Page lang={lang} area="" title={L(c.meta.title)} description={L(c.meta.description)}>
+  <SiteHeader nav={c.nav} lang={lang} area="" />
+  <main id="main">
+
+    <!-- 1. ABERTURA -->
+    <section id="nestminds" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">{L(c.hero.eyebrow)}</span>
+          <h1>{L(c.hero.h1)}</h1>
+          <p>{L(c.hero.text)}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary js-preselect" href={c.hero.ctaPrimary.href}
+               data-subject="Pedido de consulta" data-form="clinical">{L(c.hero.ctaPrimary.label)}</a>
+            <a class="btn btn-secondary" href={c.hero.ctaSecondary.href}>{L(c.hero.ctaSecondary.label)}</a>
+          </div>
+        </div>
+        <div class="hero-visual office">
+          <img class="office-photo" src="/gabinete.jpg" srcset="/gabinete-700.jpg 700w, /gabinete.jpg 1100w"
+               sizes="(min-width:900px) 46vw, 100vw" width="1100" height="825" alt={officeAlt} fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ÁREAS DE APOIO -->
+    <section id="especialidades">
+      <div class="container">
+        <div class="section-head">
+          <h2>{L(c.especialidades.title)}</h2>
+          <p>{L(c.especialidades.intro)}</p>
+        </div>
+        <div class="grid grid-3">
+          {c.especialidades.cards.map((it) => (
+            <article class={`card ${it.featured ? 'card-featured' : ''}`}>
+              <div class="card-icon"><Icon name={it.icon} /></div>
+              <h3>{L(it.title)}</h3>
+              <p>{L(it.text)}</p>
+            </article>
+          ))}
+          {c.especialidades.linkCards.map((it) => (
+            <a class="card card-link card-vertente" href={localePath(it.href.replace('/', '') as any, lang)} target="_blank" rel="noopener">
+              <div class="card-icon"><Icon name={it.icon} /></div>
+              <h3>{L(it.title)} <span class="nav-ext" aria-hidden="true">↗</span></h3>
+              <p>{L(it.text)}</p>
+              <span class="card-cta">{L(it.cta)} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE NÓS -->
+    <section id="sobre" class="section-alt">
+      <div class="container">
+        <div class="founder-layout">
+          <div class="founder-media">
+            <img class="founder-photo" src="/founder.jpg" width="600" height="600"
+                 alt={L(T('Inês Matos, fundadora da nestminds', 'Inês Matos, founder of nestminds', 'Inês Matos, fundadora de nestminds'))} />
+            <p class="founder-caption">{L(c.sobre.founder.caption)}</p>
+            <a class="founder-linkedin" href={c.sobre.founder.linkedin} target="_blank" rel="noopener">{L(c.sobre.founder.linkedinLabel)} ↗</a>
+          </div>
+          <div class="founder-copy">
+            <h2>{L(c.sobre.title)}</h2>
+            {c.sobre.paras.map((p) => <p>{L(p)}</p>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PREÇO + CONTACTOS -->
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <h2>{L(c.contacto.title)}</h2>
+          <p>{L(c.contacto.text)}</p>
+        </div>
+        <p class="price-line">{L(common.priceLine)}</p>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-here">
+              <span>{L(c.contacto.herePrefix)}</span>{' '}
+              <a href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a><span>{L(c.contacto.hereSuffix)}</span>
+            </p>
+            <ul class="info-list">
+              <li><strong>{L(c.contacto.whatsappLabel)}</strong>: <a href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label={`WhatsApp: ${settings.whatsappDisplay}`}>{settings.whatsappDisplay}</a></li>
+              <li><strong>{L(c.contacto.phoneLabel)}</strong>: <a href={settings.phoneTel} aria-label={`${L(c.contacto.phoneLabel)}: ${settings.phone}`}>{settings.phone}</a></li>
+              <li><strong>{L(c.contacto.emailLabel)}</strong>: <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+              <li><strong>{L(c.contacto.onlineLabel)}</strong>: <span>{L(c.contacto.onlineValue)}</span></li>
+            </ul>
+            <MapEmbed lang={lang} />
+          </div>
+          <div class="contact-form">
+            <ContactForm origin="clinical" lang={lang} submit={c.contacto.submit} fields={c.contacto.fields}
+                         note={common.privacyNote} policyHref={policyHref} policyLabel={common.policyLinkText} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <SiteFooter lang={lang} />
+</Page>
+
+<script>
+  // Item 02: "Pedir uma consulta" pré-seleciona o assunto (pelo valor real) e foca o formulário.
+  document.querySelectorAll('.js-preselect').forEach((a) => {
+    a.addEventListener('click', () => {
+      const el = a as HTMLElement;
+      const sel = document.getElementById(`${el.dataset.form}-assunto`) as HTMLSelectElement | null;
+      if (sel && !sel.value) sel.value = el.dataset.subject || '';
+      const first = document.getElementById(`${el.dataset.form}-name`) as HTMLElement | null;
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 400);
+    });
+  });
+</script>
+
+<style>
+  /* Abertura */
+  .hero-visual.office { background: none; border: 0; min-height: 0; padding: 0; }
+  .office-photo { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+
+  /* Áreas de apoio */
+  .card-featured { border-color: var(--color-terracotta); box-shadow: inset 0 3px 0 var(--color-terracotta); }
+  .card-vertente { background: var(--color-sage-light); border-color: var(--color-sage); }
+  .card-cta { display: inline-block; margin-top: 12px; color: var(--color-sage-dark); font-weight: 600; }
+
+  /* Sobre nós */
+  .founder-layout { display: grid; gap: 36px; grid-template-columns: 1fr; align-items: start; }
+  .founder-media { width: 100%; max-width: 280px; margin: 0 auto; text-align: center; }
+  .founder-photo { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  .founder-caption { font-family: var(--font-heading); font-weight: 600; color: var(--color-charcoal); font-size: 1.05rem; margin: 14px 0 4px; }
+  .founder-linkedin { color: var(--color-sage-dark); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+
+  /* Preço + contactos */
+  .price-line {
+    text-align: center; font-family: var(--font-heading); font-weight: 600;
+    font-size: 1.2rem; color: var(--color-sage-dark); margin: -20px 0 32px;
+  }
+  .contact-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  .contact-here { color: var(--color-charcoal-muted); }
+  .info-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 10px; }
+  .info-list li { color: var(--color-charcoal-muted); }
+
+  @media (min-width: 860px) {
+    .founder-layout { grid-template-columns: 300px 1fr; gap: 48px; }
+    .founder-media { margin: 0; }
+    .contact-grid { grid-template-columns: 1fr 1.2fr; }
+  }
+</style>

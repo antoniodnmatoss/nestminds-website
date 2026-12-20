@@ -2,11 +2,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Domínio ativo desde 18 dez 2026 (nestminds.pt live via Vercel).
-// V1: rotas limpas — / (homepage PT), /corporate (PT), /international (EN).
-// A internacionalização por URL (EN/ES completos) será adicionada quando
-// houver versões de conteúdo — sem páginas vazias (brief §7).
+// Domínio servido: www.nestminds.pt (o apex redireciona 308 -> www no Vercel).
+// Alinhar canonical/og/sitemap/hreflang ao domínio servido (item 37 da revisão).
+// i18n por URL: PT em /, EN em /en/, ES em /es/ (HTML por idioma gerado no build).
 export default defineConfig({
-  site: 'https://nestminds.pt',
+  site: 'https://www.nestminds.pt',
+  trailingSlash: 'ignore',
   integrations: [sitemap()],
 });

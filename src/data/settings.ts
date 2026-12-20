@@ -22,6 +22,10 @@ export const settings = {
   whatsappUrl: 'https://wa.me/351917985234',
   // Link para o site do nestspaces (a NestMinds funciona no espaço nestspaces).
   nestspacesUrl: 'https://nestspaces.pt',
+  // Preço único de consulta (item 20 da revisão). Confirmado por António.
+  price: '70 €',
+  // Livro de Reclamações Eletrónico (ERS) — obrigatório no rodapé.
+  livroReclamacoesUrl: 'https://www.livroreclamacoes.pt/Inicio/',
   address: {
     // Confirmado pelo utilizador: mesma morada do nestspaces.
     line: 'Praça Rainha Dona Filipa 3',

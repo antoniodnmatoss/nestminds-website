@@ -1,37 +1,41 @@
 ---
-// Formulário de contacto reutilizável (padrão Web3Forms do nestspaces).
-// Origem distinguível: clinical | corporate | international.
-// Trilingue (PT/EN/ES) via data-pt/en/es; mensagens de estado em data-msgs.
-// Sem chave Web3Forms → MODO DEMO: valida mas não envia, e diz-o.
+// Formulário de contacto reutilizável (padrão Web3Forms do nestspaces), por idioma.
+// Origem: clinical | corporate | international. Mensagem opcional onde aplicável.
+// Nota de privacidade + ligação à política junto ao campo de mensagem (item 03).
 import { settings } from '../data/settings';
 import type { FormField } from '../content/v1';
-import { T, tri, type Tri } from '../lib/i18n';
+import { T, pick, type Tri } from '../lib/i18n';
 interface Props {
   origin: 'clinical' | 'corporate' | 'international';
+  lang: 'pt' | 'en' | 'es';
   submit: Tri;
   fields: FormField[];
-  sensitive?: Tri;
+  note?: Tri;          // nota de privacidade junto à recolha
+  policyHref?: string; // ligação à política de privacidade (mesmo idioma)
+  policyLabel?: Tri;
 }
-const { origin, submit, fields, sensitive } = Astro.props;
+const { origin, lang, submit, fields, note, policyHref, policyLabel } = Astro.props;
 const key = settings.web3formsKey;
 const demo = !key;
 const subject = `[nestminds · ${origin}] Novo pedido`;
 const id = (name: string) => `${origin}-${name}`;
+const noteId = `${origin}-privacy-note`;
 
-const placeholderSel = T('Seleciona uma opção', 'Select an option', 'Selecciona una opción');
-const demoMsg = T(
-  'Modo de demonstração: a integração de envio ainda não está configurada, por isso esta mensagem NÃO foi enviada.',
-  'Demo mode: the sending integration is not configured yet, so this message was NOT sent.',
-  'Modo de demostración: la integración de envío aún no está configurada, por lo que este mensaje NO se ha enviado.',
-);
+const L = (t: Tri) => pick(t, lang);
+const placeholderSel = L(T('Seleciona uma opção', 'Select an option', 'Selecciona una opción'));
 const msgs = {
-  pt: { fill: 'Por favor, preenche os campos obrigatórios.', sending: 'A enviar…', sent: 'Mensagem enviada. Entramos em contacto em breve.', error: 'Ocorreu um erro. Por favor, tenta novamente.', demo: demoMsg.pt },
-  en: { fill: 'Please fill in the required fields.', sending: 'Sending…', sent: 'Message sent. We’ll be in touch soon.', error: 'Something went wrong. Please try again.', demo: demoMsg.en },
-  es: { fill: 'Por favor, completa los campos obligatorios.', sending: 'Enviando…', sent: 'Mensaje enviado. Nos pondremos en contacto pronto.', error: 'Se ha producido un error. Inténtalo de nuevo.', demo: demoMsg.es },
+  fill: L(T('Por favor, preenche os campos obrigatórios.', 'Please fill in the required fields.', 'Por favor, completa los campos obligatorios.')),
+  sending: L(T('A enviar…', 'Sending…', 'Enviando…')),
+  sent: L(T('Mensagem enviada. Entramos em contacto em breve.', 'Message sent. We’ll be in touch soon.', 'Mensaje enviado. Nos pondremos en contacto pronto.')),
+  error: L(T('Ocorreu um erro. Por favor, tenta novamente.', 'Something went wrong. Please try again.', 'Se ha producido un error. Inténtalo de nuevo.')),
+  demo: L(T(
+    'Modo de demonstração: a integração de envio ainda não está configurada, por isso esta mensagem NÃO foi enviada.',
+    'Demo mode: the sending integration is not configured yet, so this message was NOT sent.',
+    'Modo de demostración: la integración de envío aún no está configurada, por lo que este mensaje NO se ha enviado.',
+  )),
 };
 ---
-<form class="nm-form" data-origin={origin} data-demo={demo ? 'true' : 'false'}
-      data-msgs={JSON.stringify(msgs)}
+<form class="nm-form" data-demo={demo ? 'true' : 'false'} data-msgs={JSON.stringify(msgs)}
       action="https://api.web3forms.com/submit" method="POST" novalidate>
   <input type="hidden" name="access_key" value={key ?? ''} />
   <input type="hidden" name="subject" value={subject} />
@@ -41,13 +45,20 @@ const msgs = {
   <div class="form-grid two-col">
     {fields.map((f) => (
       <div class={`field ${f.kind === 'textarea' || f.kind === 'select' ? 'field-full' : ''}`}>
-        <label for={id(f.name)}><span {...tri(f.label)}>{f.label.pt}</span>{f.required && <span class="req" aria-hidden="true"> *</span>}</label>
+        <label for={id(f.name)}>{L(f.label)}{f.required && <span class="req" aria-hidden="true"> *</span>}</label>
         {f.kind === 'textarea' ? (
-          <textarea id={id(f.name)} name={f.name} required={f.required}></textarea>
+          <>
+            {note && (
+              <p class="field-note" id={noteId}>
+                {L(note)}{policyHref && policyLabel && <> <a href={policyHref}>{L(policyLabel)}</a>.</>}
+              </p>
+            )}
+            <textarea id={id(f.name)} name={f.name} required={f.required} aria-describedby={note ? noteId : undefined}></textarea>
+          </>
         ) : f.kind === 'select' ? (
           <select id={id(f.name)} name={f.name} required={f.required}>
-            <option value="" disabled selected {...tri(placeholderSel)}>{placeholderSel.pt}</option>
-            {f.options.map((o) => <option value={o.value} {...tri(o.t)}>{o.t.pt}</option>)}
+            <option value="" disabled selected>{placeholderSel}</option>
+            {f.options.map((o) => <option value={o.value}>{L(o.t)}</option>)}
           </select>
         ) : (
           <input id={id(f.name)} type={f.kind} name={f.name} required={f.required}
@@ -57,51 +68,36 @@ const msgs = {
     ))}
   </div>
 
-  {sensitive && <p class="form-note" {...tri(sensitive)}>{sensitive.pt}</p>}
-  {demo && <p class="notice" style="margin-top:14px;" {...tri(demoMsg)}>{demoMsg.pt}</p>}
+  {demo && <p class="notice" style="margin-top:14px;">{msgs.demo}</p>}
 
   <div style="margin-top:20px;">
-    <button type="submit" class="btn btn-primary" {...tri(submit)}>{submit.pt}</button>
+    <button type="submit" class="btn btn-primary">{L(submit)}</button>
   </div>
   <p class="form-note form-status" role="status" aria-live="polite"></p>
 </form>
 
 <script>
-  function langKey(): 'pt' | 'en' | 'es' {
-    const l = (document.documentElement.lang || 'pt').toLowerCase();
-    return l.startsWith('es') ? 'es' : l.startsWith('en') ? 'en' : 'pt';
-  }
   document.querySelectorAll('form.nm-form').forEach((form) => {
     const f = form as HTMLFormElement;
     const status = f.querySelector('.form-status') as HTMLElement;
     const demo = f.dataset.demo === 'true';
-    const dict = JSON.parse(f.dataset.msgs || '{}');
-    const m = () => dict[langKey()] || dict.pt;
+    const m = JSON.parse(f.dataset.msgs || '{}');
     const say = (msg: string, ok: boolean) => {
       status.textContent = msg;
       status.style.color = ok ? 'var(--color-sage-dark)' : 'var(--color-terracotta-dark)';
     };
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!f.checkValidity()) {
-        f.reportValidity();
-        say(m().fill, false);
-        return;
-      }
-      if (demo) { say(m().demo, false); return; }
+      if (!f.checkValidity()) { f.reportValidity(); say(m.fill, false); return; }
+      if (demo) { say(m.demo, false); return; }
       const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
       btn.disabled = true;
-      say(m().sending, true);
+      say(m.sending, true);
       try {
         const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
         const data = await res.json();
-        if (data.success) { f.reset(); say(m().sent, true); }
-        else say(m().error, false);
-      } catch {
-        say(m().error, false);
-      } finally {
-        btn.disabled = false;
-      }
+        if (data.success) { f.reset(); say(m.sent, true); } else say(m.error, false);
+      } catch { say(m.error, false); } finally { btn.disabled = false; }
     });
   });
 </script>

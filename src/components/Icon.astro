@@ -17,6 +17,10 @@ const paths: Record<string, string> = {
   academy: '<path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11v4c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-4"/>',
   care: '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>',
   heart: '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>',
+  // Terapia de casal: duas figuras lado a lado.
+  couple: '<circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M4 20c0-2.6 1.8-4.5 4-4.5s4 1.9 4 4.5"/><path d="M12 20c0-2.6 1.8-4.5 4-4.5s4 1.9 4 4.5"/>',
+  // Envelhecimento: ampulheta (passagem do tempo / etapas da vida).
+  ageing: '<path d="M6 3h12"/><path d="M6 21h12"/><path d="M8 3v3c0 2 4 4 4 6s-4 4-4 6v3"/><path d="M16 3v3c0 2-4 4-4 6s4 4 4 6v3"/>',
 };
 const d = paths[name] ?? paths.heart;
 ---
