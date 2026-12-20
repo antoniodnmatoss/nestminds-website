@@ -8,7 +8,7 @@
 import { T, type Tri } from '../lib/i18n';
 
 export type NavItem = { label: Tri; href: string; newTab?: boolean };
-export type Card = { icon: string; title: Tri; text: Tri; featured?: boolean };
+export type Card = { icon: string; title: Tri; text: Tri; featured?: boolean; img?: string };
 export type SelectOption = { value: string; t: Tri };
 export type FormField =
   | { kind: 'text' | 'email' | 'tel'; name: string; label: Tri; required?: boolean }
@@ -130,7 +130,7 @@ export const home = {
     // Ordem pedida: PHDA, Autismo, Infância, Adolescência, Adultos, Envelhecimento, Terapia de casal.
     cards: [
       {
-        icon: 'focus', featured: true,
+        icon: 'focus', featured: true, img: 'phda',
         title: T('PHDA', 'ADHD', 'TDAH'),
         text: T(
           'Avaliação e acompanhamento psicológico, com foco na compreensão do funcionamento individual e nas necessidades do dia a dia.',
@@ -139,7 +139,7 @@ export const home = {
         ),
       },
       {
-        icon: 'brain', featured: true,
+        icon: 'brain', featured: true, img: 'autismo',
         title: T('Autismo', 'Autism', 'Autismo'),
         text: T(
           'Avaliação e acompanhamento orientados para as necessidades, experiências e características individuais de cada pessoa.',
@@ -148,7 +148,7 @@ export const home = {
         ),
       },
       {
-        icon: 'child',
+        icon: 'child', img: 'infancia',
         title: T('Infância', 'Childhood', 'Infancia'),
         text: T(
           'Apoio ao desenvolvimento emocional e psicológico das crianças, em articulação com as famílias quando adequado.',
@@ -157,7 +157,7 @@ export const home = {
         ),
       },
       {
-        icon: 'academy',
+        icon: 'academy', img: 'adolescencia',
         title: T('Adolescência', 'Adolescence', 'Adolescencia'),
         text: T(
           'Acompanhamento psicológico dos desafios emocionais, escolares, sociais e familiares desta fase da vida.',
@@ -166,7 +166,7 @@ export const home = {
         ),
       },
       {
-        icon: 'adult',
+        icon: 'adult', img: 'adultos',
         title: T('Adultos', 'Adults', 'Adultos'),
         text: T(
           'Acompanhamento psicológico de questões emocionais, relacionais, ansiedade, stress e momentos de mudança.',
@@ -175,7 +175,7 @@ export const home = {
         ),
       },
       {
-        icon: 'couple',
+        icon: 'couple', img: 'terapia-de-casal',
         title: T('Terapia de casal', 'Couples therapy', 'Terapia de pareja'),
         text: T(
           'Espaço para melhorar a comunicação, compreender conflitos e fortalecer a relação entre o casal.',
