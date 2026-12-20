@@ -1,0 +1,113 @@
+---
+import Page from '../layouts/Page.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { T, tri, type Tri } from '../lib/i18n';
+
+const nav = [
+  { label: T('Início', 'Home', 'Inicio'), href: '/' },
+  { label: T('Sobre nós', 'About us', 'Sobre nosotros'), href: '/#sobre' },
+  { label: T('Especialidades', 'Specialties', 'Especialidades'), href: '/#especialidades' },
+  { label: T('Contacto', 'Contact', 'Contacto'), href: '/#contacto' },
+];
+
+const eyebrow = T('Legal', 'Legal', 'Legal');
+const title = T('Política de Privacidade', 'Privacy Policy', 'Política de Privacidad');
+const updated = T('Última atualização: 20 de dezembro de 2026.', 'Last updated: 20 December 2026.', 'Última actualización: 20 de diciembre de 2026.');
+
+const sections: { h: Tri; p: Tri }[] = [
+  {
+    h: T('1. Quem somos', '1. Who we are', '1. Quiénes somos'),
+    p: T(
+      'A nestminds é um projeto de psicologia da PsiNest, Lda., com acompanhamento presencial em Praça Rainha Dona Filipa 3, Lumiar, Lisboa, e online. Para efeitos de proteção de dados, a PsiNest, Lda. é responsável pelo tratamento dos dados pessoais recolhidos através deste site. O nosso contacto para questões de dados é geral@nestminds.pt.',
+      'nestminds is a psychology project by PsiNest, Lda., offering in-person support at Praça Rainha Dona Filipa 3, Lumiar, Lisbon, and online. For data protection purposes, PsiNest, Lda. is the data controller for personal data collected through this website. Our contact for data matters is geral@nestminds.pt.',
+      'nestminds es un proyecto de psicología de PsiNest, Lda., con acompañamiento presencial en Praça Rainha Dona Filipa 3, Lumiar, Lisboa, y en línea. A efectos de protección de datos, PsiNest, Lda. es responsable del tratamiento de los datos personales recogidos a través de este sitio. Nuestro contacto para cuestiones de datos es geral@nestminds.pt.',
+    ),
+  },
+  {
+    h: T('2. Que dados recolhemos', '2. What data we collect', '2. Qué datos recogemos'),
+    p: T(
+      'Recolhemos apenas os dados que preenches voluntariamente no formulário de contacto: nome, email, telefone (opcional), assunto e a mensagem que escreves. No formulário para empresas recolhemos também o nome da empresa. Pedimos que não incluas dados de saúde sensíveis na mensagem. Não recolhemos automaticamente outros dados pessoais através deste site.',
+      'We only collect the data you voluntarily submit through the contact form: name, email, phone (optional), subject and the message you write. In the corporate form we also collect your company name. Please do not include sensitive health data in your message. We do not automatically collect other personal data through this website.',
+      'Solo recogemos los datos que introduces voluntariamente en el formulario de contacto: nombre, correo electrónico, teléfono (opcional), asunto y el mensaje que escribes. En el formulario para empresas también recogemos el nombre de la empresa. Te pedimos que no incluyas datos de salud sensibles en el mensaje. No recogemos automáticamente otros datos personales a través de este sitio.',
+    ),
+  },
+  {
+    h: T('3. Para que usamos os teus dados', '3. How we use your data', '3. Para qué usamos tus datos'),
+    p: T(
+      'Usamos os dados do formulário exclusivamente para responder ao teu pedido de consulta ou de informação e, se avançares, para gerir o acompanhamento. A base legal é o teu consentimento ao submeteres o formulário e o nosso interesse legítimo em responder a pedidos de contacto.',
+      'We use the form data solely to respond to your appointment or information request and, if you proceed, to manage your care. The legal basis is your consent when submitting the form and our legitimate interest in responding to contact requests.',
+      'Usamos los datos del formulario exclusivamente para responder a tu solicitud de cita o de información y, si continúas, para gestionar el acompañamiento. La base legal es tu consentimiento al enviar el formulario y nuestro interés legítimo en responder a solicitudes de contacto.',
+    ),
+  },
+  {
+    h: T('4. Com quem partilhamos dados', '4. Who we share data with', '4. Con quién compartimos datos'),
+    p: T(
+      'O formulário de contacto é processado pela Web3Forms, um serviço externo que reencaminha a tua mensagem para o nosso email (geral@nestminds.pt), atuando como subcontratante. O site é alojado na Vercel. Os links para o Google Maps abrem no site da Google, sujeito à política de privacidade da Google. Não vendemos nem partilhamos os teus dados para fins de marketing de terceiros.',
+      'The contact form is processed by Web3Forms, an external service that forwards your message to our email (geral@nestminds.pt), acting as a data processor. The site is hosted on Vercel. Links to Google Maps open on Google’s website, subject to Google’s own privacy policy. We do not sell or share your data for third-party marketing purposes.',
+      'El formulario de contacto es procesado por Web3Forms, un servicio externo que reenvía tu mensaje a nuestro correo (geral@nestminds.pt), actuando como encargado del tratamiento. El sitio está alojado en Vercel. Los enlaces a Google Maps abren en el sitio de Google, sujeto a la política de privacidad de Google. No vendemos ni compartimos tus datos con fines de marketing de terceros.',
+    ),
+  },
+  {
+    h: T('5. Cookies', '5. Cookies', '5. Cookies'),
+    p: T(
+      'Este site não utiliza cookies nem ferramentas de análise ou publicidade que recolham dados pessoais. Guardamos apenas a tua preferência de idioma no teu navegador (armazenamento local), uma função essencial que não identifica a pessoa. Caso venhamos a adicionar ferramentas de estatística ou marketing, atualizaremos esta política e pediremos o teu consentimento quando exigido.',
+      'This website does not use cookies or analytics/advertising tools that collect personal data. We only store your language preference in your browser (local storage), an essential function that does not identify you. If we add statistics or marketing tools in the future, we will update this policy and ask for your consent where required.',
+      'Este sitio no utiliza cookies ni herramientas de análisis o publicidad que recojan datos personales. Solo guardamos tu preferencia de idioma en tu navegador (almacenamiento local), una función esencial que no te identifica. Si en el futuro añadimos herramientas de estadística o marketing, actualizaremos esta política y pediremos tu consentimiento cuando sea necesario.',
+    ),
+  },
+  {
+    h: T('6. Quanto tempo guardamos os dados', '6. How long we keep your data', '6. Cuánto tiempo conservamos los datos'),
+    p: T(
+      'Guardamos os dados do formulário de contacto apenas durante o tempo necessário para responder ao teu pedido e, sendo o caso, para gerir o acompanhamento, não excedendo os prazos legalmente exigidos.',
+      'We keep contact form data only for as long as necessary to respond to your request and, where applicable, to manage your care, not exceeding legally required periods.',
+      'Conservamos los datos del formulario de contacto solo durante el tiempo necesario para responder a tu solicitud y, en su caso, para gestionar el acompañamiento, sin exceder los plazos exigidos legalmente.',
+    ),
+  },
+  {
+    h: T('7. Os teus direitos', '7. Your rights', '7. Tus derechos'),
+    p: T(
+      'Ao abrigo do RGPD, tens direito a aceder, retificar, apagar ou limitar o uso dos teus dados, a opor-te ao seu tratamento e a pedir a sua portabilidade. Para exercer qualquer destes direitos, escreve para geral@nestminds.pt. Tens também direito a apresentar reclamação junto da Comissão Nacional de Proteção de Dados (CNPD), em www.cnpd.pt.',
+      'Under the GDPR, you have the right to access, rectify, erase or restrict the use of your data, to object to its processing and to request portability. To exercise any of these rights, email geral@nestminds.pt. You also have the right to lodge a complaint with the Portuguese data protection authority (CNPD), at www.cnpd.pt.',
+      'Conforme al RGPD, tienes derecho a acceder, rectificar, suprimir o limitar el uso de tus datos, a oponerte a su tratamiento y a solicitar su portabilidad. Para ejercer cualquiera de estos derechos, escribe a geral@nestminds.pt. También tienes derecho a presentar una reclamación ante la autoridad de protección de datos de Portugal (CNPD), en www.cnpd.pt.',
+    ),
+  },
+  {
+    h: T('8. Alterações a esta política', '8. Changes to this policy', '8. Cambios en esta política'),
+    p: T(
+      'Podemos atualizar esta política sempre que necessário, por exemplo ao adicionar novas ferramentas ao site. A data no topo desta página indica a versão mais recente.',
+      'We may update this policy whenever necessary, for example when adding new tools to the site. The date at the top of this page reflects the latest version.',
+      'Podemos actualizar esta política siempre que sea necesario, por ejemplo al añadir nuevas herramientas al sitio. La fecha en la parte superior de esta página refleja la versión más reciente.',
+    ),
+  },
+];
+---
+<Page lang="pt-PT" title="Política de Privacidade · nestminds" description="Como a nestminds recolhe, usa e protege os teus dados pessoais.">
+  <SiteHeader nav={nav} />
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow" {...tri(eyebrow)}>{eyebrow.pt}</span>
+        <h1 {...tri(title)}>{title.pt}</h1>
+        <p {...tri(updated)}>{updated.pt}</p>
+      </div>
+    </section>
+    <section>
+      <div class="container legal">
+        {sections.map((s) => (
+          <>
+            <h2 {...tri(s.h)}>{s.h.pt}</h2>
+            <p {...tri(s.p)}>{s.p.pt}</p>
+          </>
+        ))}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Page>
+
+<style>
+  .container.legal { max-width: 760px; }
+  .container.legal h2 { margin-top: 1.8em; font-size: 1.25rem; }
+  .container.legal p { line-height: 1.7; }
+</style>
