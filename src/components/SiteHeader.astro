@@ -1,12 +1,13 @@
 ---
-// Cabeçalho reutilizável, por idioma. Logótipo + navegação + seletor PT/EN/ES
-// como LINKS reais para a versão de cada idioma (não troca no cliente).
+// Cabeçalho reutilizável, por idioma. Logótipo + navegação + seletor de idioma
+// como DROPDOWN (idioma atual + globo; abre os outros). Links reais por locale.
 import type { NavItem } from '../content/v1';
 import { LANGS, LANG_LABEL, HTML_LANG, pick, type Lang } from '../lib/i18n';
 import { localePath, navHref, type Area } from '../lib/routes';
 interface Props { nav: NavItem[]; lang: Lang; area: Area; suffix?: string; homeHref?: string }
 const { nav, lang, area, suffix } = Astro.props;
 const home = localePath('', lang);
+const LANG_NAME: Record<Lang, string> = { pt: 'Português', en: 'English', es: 'Español' };
 ---
 <header class="site-header">
   <nav class="nav" aria-label="nestminds">
@@ -26,15 +27,21 @@ const home = localePath('', lang);
           </li>
         ))}
       </ul>
-      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
-        {LANGS.map((l) => (
-          <a
-            class={`lang-btn ${l === lang ? 'active' : ''}`}
-            href={localePath(area, l)}
-            hreflang={HTML_LANG[l]}
-            aria-current={l === lang ? 'true' : undefined}
-          >{LANG_LABEL[l]}</a>
-        ))}
+      <div class="lang-dd" id="langdd">
+        <button class="lang-dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false"
+                aria-label={`Idioma: ${LANG_NAME[lang]}`}>
+          <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
+          <span>{LANG_LABEL[lang]}</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-dd-menu" role="listbox" hidden>
+          {LANGS.map((l) => (
+            <li role="option" aria-selected={l === lang ? 'true' : 'false'}>
+              <a class={l === lang ? 'is-current' : ''} href={localePath(area, l)} hreflang={HTML_LANG[l]}
+                 aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a>
+            </li>
+          ))}
+        </ul>
       </div>
       <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -43,6 +50,7 @@ const home = localePath('', lang);
   </nav>
 </header>
 <script>
+  // Menu mobile
   const toggle = document.querySelector('.nav-toggle');
   const links = document.getElementById('navlinks');
   toggle?.addEventListener('click', () => {
@@ -55,4 +63,24 @@ const home = localePath('', lang);
       toggle?.setAttribute('aria-expanded', 'false');
     })
   );
+
+  // Dropdown de idioma
+  const dd = document.getElementById('langdd');
+  const btn = dd?.querySelector('.lang-dd-btn') as HTMLButtonElement | null;
+  const menu = dd?.querySelector('.lang-dd-menu') as HTMLElement | null;
+  const setOpen = (open: boolean) => {
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.hidden = !open;
+  };
+  btn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', (e) => {
+    if (dd && !dd.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { setOpen(false); btn?.focus(); }
+  });
 </script>
