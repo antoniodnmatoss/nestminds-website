@@ -100,12 +100,16 @@ export const home = {
         'Neurodivergence is one of the pillars of our clinical identity, but we support children, adolescents and adults through different challenges across life.',
         'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero acompañamos a niños, adolescentes y adultos ante distintos desafíos a lo largo de la vida.',
       ),
-      T(
-        'Estamos no nestspaces, no Lumiar, em Lisboa, e também fazemos consultas online.',
-        'We’re based at nestspaces, in Lumiar, Lisbon, and we also offer online sessions.',
-        'Estamos en nestspaces, en Lumiar, Lisboa, y también hacemos consultas en línea.',
-      ),
     ] as Tri[],
+    // Frase de localização com "nestspaces" como ligação (prefixo + link + sufixo).
+    location: {
+      prefix: T('Estamos no', 'We’re based at', 'Estamos en'),
+      suffix: T(
+        ', no Lumiar, em Lisboa, e também fazemos consultas online.',
+        ', in Lumiar, Lisbon, and we also offer online sessions.',
+        ', en Lumiar, Lisboa, y también hacemos consultas en línea.',
+      ),
+    },
     // Frase-manifesto destacada (laranja).
     manifesto: T(
       'Não há uma só forma de viver. Ajudamos-te a encontrar a tua.',

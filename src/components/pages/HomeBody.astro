@@ -86,6 +86,7 @@ const policyHref = localePath('privacidade', lang);
           </div>
           <div class="founder-copy">
             {c.sobre.paras.map((p) => <p>{L(p)}</p>)}
+            <p>{L(c.sobre.location.prefix)}{' '}<a class="nestspaces" href={settings.nestspacesUrl} target="_blank" rel="noopener">nestspaces</a>{L(c.sobre.location.suffix)}</p>
             <p class="founder-manifesto">{L(c.sobre.manifesto)}</p>
           </div>
         </div>
