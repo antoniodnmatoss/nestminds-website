@@ -86,24 +86,24 @@ export const home = {
     title: T('Sobre nós', 'About us', 'Sobre nosotros'),
     paras: [
       T(
-        'A nestminds nasceu da vontade de construir um projeto de psicologia que reconhece e valoriza a diversidade humana, respeitando as diferentes formas de pensar, sentir, comunicar e experienciar o mundo.',
-        'Nestminds was born from the wish to build a psychology project that recognises and values human diversity, respecting the different ways of thinking, feeling, communicating and experiencing the world.',
-        'Nestminds nació de la voluntad de construir un proyecto de psicología que reconoce y valora la diversidad humana, respetando las diferentes formas de pensar, sentir, comunicar y experimentar el mundo.',
+        'A nestminds nasceu da vontade de construir um projeto de psicologia que valoriza a diversidade humana e respeita as diferentes formas de pensar, sentir e viver.',
+        'Nestminds was born from the wish to build a psychology project that values human diversity and respects different ways of thinking, feeling and living.',
+        'Nestminds nació de la voluntad de construir un proyecto de psicología que valora la diversidad humana y respeta las distintas formas de pensar, sentir y vivir.',
       ),
       T(
-        'Com origem na experiência clínica da sua fundadora, Inês, na área da neurodivergência, o projeto surge da ambição de reunir profissionais que partilham uma visão comum da psicologia: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito pela individualidade de cada pessoa.',
-        'Rooted in the clinical experience of its founder, Inês, in the field of neurodivergence, the project grew from the ambition to bring together professionals who share a common vision of psychology: a practice grounded in scientific knowledge, in the therapeutic relationship and in respect for each person’s individuality.',
-        'Con origen en la experiencia clínica de su fundadora, Inês, en el ámbito de la neurodivergencia, el proyecto surge de la ambición de reunir a profesionales que comparten una visión común de la psicología: una práctica sustentada en el conocimiento científico, en la relación terapéutica y en el respeto por la individualidad de cada persona.',
+        'Com origem na experiência clínica da Inês na área da neurodivergência, reúne profissionais com uma visão comum: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito por cada pessoa.',
+        'Rooted in Inês’s clinical experience in neurodivergence, it brings together professionals who share one vision: a practice grounded in scientific knowledge, the therapeutic relationship and respect for each person.',
+        'Con origen en la experiencia clínica de Inês en la neurodivergencia, reúne a profesionales con una visión común: una práctica sustentada en el conocimiento científico, la relación terapéutica y el respeto por cada persona.',
       ),
       T(
-        'A neurodivergência é um dos pilares da nossa identidade clínica, mas o nosso trabalho não se esgota nesta área. Acompanhamos crianças, adolescentes e adultos perante diferentes desafios emocionais, relacionais e de desenvolvimento, ao longo das várias etapas da vida.',
-        'Neurodivergence is one of the pillars of our clinical identity, but our work does not end there. We support children, adolescents and adults facing different emotional, relational and developmental challenges, across the various stages of life.',
-        'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero nuestro trabajo no se limita a esta área. Acompañamos a niños, adolescentes y adultos ante distintos desafíos emocionales, relacionales y del desarrollo, a lo largo de las diferentes etapas de la vida.',
+        'A neurodivergência é um dos pilares da nossa identidade clínica, mas acompanhamos crianças, adolescentes e adultos perante diferentes desafios ao longo da vida.',
+        'Neurodivergence is one of the pillars of our clinical identity, but we support children, adolescents and adults through different challenges across life.',
+        'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero acompañamos a niños, adolescentes y adultos ante distintos desafíos a lo largo de la vida.',
       ),
       T(
-        'Selecionamos cuidadosamente os nossos profissionais, valorizando a sua formação, experiência clínica, competências complementares e compromisso com uma prática ética, humana e atualizada.',
-        'We carefully select our professionals, valuing their training, clinical experience, complementary skills and commitment to an ethical, humane and up-to-date practice.',
-        'Seleccionamos cuidadosamente a nuestros profesionales, valorando su formación, experiencia clínica, competencias complementarias y compromiso con una práctica ética, humana y actualizada.',
+        'Estamos no nestspaces, no Lumiar, em Lisboa, e também fazemos consultas online.',
+        'We’re based at nestspaces, in Lumiar, Lisbon, and we also offer online sessions.',
+        'Estamos en nestspaces, en Lumiar, Lisboa, y también hacemos consultas en línea.',
       ),
     ] as Tri[],
     // Frase-manifesto destacada (laranja).

@@ -54,13 +54,13 @@ const skip = pick(T('Saltar para o conteúdo', 'Skip to content', 'Saltar al con
       // Realça a palavra "nestminds" (laranja + bold) no corpo da página,
       // sem tocar no logótipo (wordmark), links do seletor, inputs ou scripts.
       (() => {
-        const SKIP = 'script,style,.wordmark,.brand,.lang-toggle,input,textarea,select,[contenteditable]';
+        const SKIP = 'script,style,.wordmark,.brand,.nestspaces,.lang-toggle,input,textarea,select,[contenteditable]';
         // Só a palavra isolada (não dentro de emails/domínios como geral@nestminds.pt).
-        const rx = /(?<![\w@./-])nestminds(?![\w@./-])/gi;
+        const rx = /(?<![\w@./-])(nestminds|nestspaces)(?![\w@./-])/gi;
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
           acceptNode(node) {
-            const v = node.nodeValue || '';
-            if (!v.toLowerCase().includes('nestminds')) return NodeFilter.FILTER_REJECT;
+            const v = (node.nodeValue || '').toLowerCase();
+            if (!v.includes('nestminds') && !v.includes('nestspaces')) return NodeFilter.FILTER_REJECT;
             const p = node.parentElement;
             if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
             return NodeFilter.FILTER_ACCEPT;
