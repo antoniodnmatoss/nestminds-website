@@ -5,7 +5,7 @@ import Page from '../../layouts/Page.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import ContactForm from '../ContactForm.astro';
-import Icon from '../Icon.astro';
+import FlipCard from '../FlipCard.astro';
 import { corporate as c, common } from '../../content/v1';
 import { T, pick, type Lang } from '../../lib/i18n';
 import { localePath } from '../../lib/routes';
@@ -38,13 +38,10 @@ const policyHref = localePath('privacidade', lang);
     <section id="servicos">
       <div class="container">
         <div class="section-head"><h2>{L(c.servicos.title)}</h2></div>
-        <div class="grid grid-2">
+        <div class="esp-grid">
           {c.servicos.items.map((it) => (
-            <article class="card">
-              <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{L(it.title)}</h3>
-              <p>{L(it.text)}</p>
-            </article>
+            <FlipCard srcSmall={`/corporate-flip/${it.img}-600.webp`} srcFull={`/corporate-flip/${it.img}.webp`}
+                      title={L(it.title)} text={L(it.text)} />
           ))}
         </div>
       </div>
@@ -53,13 +50,10 @@ const policyHref = localePath('privacidade', lang);
     <section id="paraquem" class="section-alt">
       <div class="container">
         <div class="section-head"><h2>{L(c.paraQuem.title)}</h2></div>
-        <div class="grid grid-3">
+        <div class="esp-grid">
           {c.paraQuem.items.map((it) => (
-            <article class="card">
-              <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{L(it.title)}</h3>
-              <p>{L(it.text)}</p>
-            </article>
+            <FlipCard srcSmall={`/corporate-flip/${it.img}-600.webp`} srcFull={`/corporate-flip/${it.img}.webp`}
+                      title={L(it.title)} text={L(it.text)} />
           ))}
         </div>
       </div>

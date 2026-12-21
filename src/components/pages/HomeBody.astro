@@ -6,6 +6,7 @@ import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import ContactForm from '../ContactForm.astro';
 import MapEmbed from '../MapEmbed.astro';
+import FlipCard from '../FlipCard.astro';
 import Icon from '../Icon.astro';
 import { settings } from '../../data/settings';
 import { home as c, common } from '../../content/v1';
@@ -54,21 +55,8 @@ const policyHref = localePath('privacidade', lang);
         </div>
         <div class="esp-grid">
           {c.especialidades.cards.map((it) => (
-            <div class="esp-card" tabindex="0">
-              <div class="flip-in">
-                <div class="face front">
-                  <img src={`/especialidades/${it.img}-500.webp`}
-                       srcset={`/especialidades/${it.img}-500.webp 500w, /especialidades/${it.img}.webp 1000w`}
-                       sizes="(min-width:900px) 360px, (min-width:620px) 48vw, 90vw"
-                       width="1000" height="750" loading="lazy" alt="" />
-                  <span class="front-title">{L(it.title)}</span>
-                </div>
-                <div class="face back">
-                  <h3>{L(it.title)}</h3>
-                  <p>{L(it.text)}</p>
-                </div>
-              </div>
-            </div>
+            <FlipCard srcSmall={`/especialidades/${it.img}-500.webp`} srcFull={`/especialidades/${it.img}.webp`}
+                      title={L(it.title)} text={L(it.text)} />
           ))}
         </div>
         <div class="grid grid-2 esp-links">
@@ -153,21 +141,7 @@ const policyHref = localePath('privacidade', lang);
   /* Abertura — foto (coelhos) a preencher a caixa */
   .hero-visual img.photo { object-position: center 42%; }
 
-  /* Áreas de apoio — flip-cards com imagem */
-  .esp-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
-  @media (min-width: 620px) { .esp-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 900px) { .esp-grid { grid-template-columns: repeat(3, 1fr); } }
-  .esp-card { perspective: 1200px; height: 270px; border-radius: var(--radius); }
-  .esp-card:focus-visible { outline: 3px solid var(--color-charcoal); outline-offset: 3px; }
-  .flip-in { position: relative; width: 100%; height: 100%; transition: transform 0.55s ease; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
-  .esp-card:hover .flip-in, .esp-card:focus-within .flip-in { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
-  .face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--color-border); }
-  .front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,39,36,0) 38%, rgba(43,39,36,0.78) 100%); }
-  .front-title { position: absolute; left: 20px; bottom: 18px; z-index: 2; color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; }
-  .back { background: var(--color-white); -webkit-transform: rotateY(180deg); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; padding: 24px; }
-  .back h3 { color: var(--color-sage-dark); margin: 0 0 8px; font-size: 1.3rem; }
-  .back p { color: var(--color-charcoal-muted); font-size: 0.95rem; line-height: 1.55; margin: 0; }
+  /* Áreas de apoio — flip-cards (estilos no global.css) */
   .esp-links { margin-top: 24px; }
   .card-vertente { background: var(--color-sage-light); border-color: var(--color-sage); }
   .card-cta { display: inline-block; margin-top: 12px; color: var(--color-sage-dark); font-weight: 600; }

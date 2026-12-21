@@ -1,0 +1,18 @@
+---
+// Flip-card reutilizável: frente com imagem + título; vira (hover/foco/toque)
+// e mostra o texto. Usado nas especialidades, no Corporate e no International.
+interface Props { srcSmall: string; srcFull: string; title: string; text: string }
+const { srcSmall, srcFull, title, text } = Astro.props;
+---
+<div class="esp-card" tabindex="0">
+  <div class="flip-in">
+    <div class="face front">
+      <img src={srcSmall} srcset={`${srcSmall} 1x, ${srcFull} 2x`} loading="lazy" alt="" />
+      <span class="front-title">{title}</span>
+    </div>
+    <div class="face back">
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
+  </div>
+</div>

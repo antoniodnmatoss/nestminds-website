@@ -291,7 +291,7 @@ export const corporate = {
     title: T('Serviços', 'Services', 'Servicios'),
     items: [
       {
-        icon: 'talk',
+        icon: 'talk', img: 'workshops-training',
         title: T('Workshops e formação', 'Workshops & training', 'Talleres y formación'),
         text: T(
           'Gestão de stress, prevenção do burnout, inteligência emocional e comunicação.',
@@ -300,7 +300,7 @@ export const corporate = {
         ),
       },
       {
-        icon: 'care',
+        icon: 'care', img: 'wellbeing',
         title: T('Wellbeing e saúde psicológica', 'Wellbeing & psychological health', 'Bienestar y salud psicológica'),
         text: T(
           'Iniciativas de sensibilização e programas de bem-estar para colaboradores.',
@@ -309,7 +309,7 @@ export const corporate = {
         ),
       },
       {
-        icon: 'brain',
+        icon: 'brain', img: 'neurodiversity-inclusion',
         title: T('Neurodiversidade e inclusão', 'Neurodiversity & inclusion', 'Neurodiversidad e inclusión'),
         text: T(
           'Formação para compreender diferentes necessidades e promover ambientes mais inclusivos.',
@@ -318,7 +318,7 @@ export const corporate = {
         ),
       },
       {
-        icon: 'academy',
+        icon: 'academy', img: 'tailored-programmes',
         title: T('Programas personalizados', 'Tailored programmes', 'Programas personalizados'),
         text: T(
           'Propostas ajustadas às necessidades e objetivos de cada organização.',
@@ -332,7 +332,7 @@ export const corporate = {
     title: T('Para quem?', 'Who it’s for', '¿Para quién?'),
     items: [
       {
-        icon: 'adult',
+        icon: 'adult', img: 'employees',
         title: T('Colaboradores', 'Employees', 'Colaboradores'),
         text: T(
           'Apoio ao bem-estar psicológico e ferramentas práticas para o dia a dia.',
@@ -341,7 +341,7 @@ export const corporate = {
         ),
       },
       {
-        icon: 'focus',
+        icon: 'focus', img: 'hr-leadership',
         title: T('RH e lideranças', 'HR & leadership', 'RR. HH. y liderazgo'),
         text: T(
           'Soluções para cuidar das equipas e promover uma cultura saudável.',
@@ -350,7 +350,7 @@ export const corporate = {
         ),
       },
       {
-        icon: 'globe',
+        icon: 'globe', img: 'organisations-teams',
         title: T('Organizações e equipas', 'Organisations & teams', 'Organizaciones y equipos'),
         text: T(
           'Programas à medida da dimensão e dos objetivos de cada organização.',

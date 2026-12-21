@@ -284,6 +284,22 @@ section { padding: 72px 0; }
   border-radius: 4px;
 }
 
+/* Flip-cards (especialidades, Corporate, International) */
+.esp-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .esp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .esp-grid { grid-template-columns: repeat(3, 1fr); } }
+.esp-card { perspective: 1200px; height: 270px; border-radius: var(--radius); }
+.esp-card:focus-visible { outline: 3px solid var(--color-charcoal); outline-offset: 3px; }
+.flip-in { position: relative; width: 100%; height: 100%; transition: transform 0.55s ease; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.esp-card:hover .flip-in, .esp-card:focus-within .flip-in { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+.esp-card .face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--color-border); }
+.esp-card .front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.esp-card .front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,39,36,0) 38%, rgba(43,39,36,0.78) 100%); }
+.esp-card .front-title { position: absolute; left: 20px; bottom: 18px; z-index: 2; color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; }
+.esp-card .back { background: var(--color-white); -webkit-transform: rotateY(180deg); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; padding: 24px; }
+.esp-card .back h3 { color: var(--color-sage-dark); margin: 0 0 8px; font-size: 1.3rem; }
+.esp-card .back p { color: var(--color-charcoal-muted); font-size: 0.95rem; line-height: 1.55; margin: 0; }
+
 /* Menção às marcas: laranja do nestspaces + bold */
 .nestspaces, .brand { color: var(--color-terracotta); font-weight: 700; }
 a.nestspaces:hover { color: var(--color-terracotta-dark); }
