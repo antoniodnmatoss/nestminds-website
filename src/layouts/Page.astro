@@ -12,6 +12,7 @@ const { lang, area, title, description } = Astro.props;
 
 const site = Astro.site ?? new URL('https://www.nestminds.pt');
 const canonical = new URL(localePath(area, lang), site).href;
+const ogImage = new URL('/og-image.png', site).href;
 const alts = alternates(area).map((a) => ({ lang: a.lang, href: new URL(a.path, site).href }));
 const xDefault = new URL(localePath(area, 'pt'), site).href;
 
@@ -40,8 +41,13 @@ const skip = pick(T('Saltar para o conteúdo', 'Skip to content', 'Saltar al con
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={HTML_LANG[lang]} />
-    <meta property="og:image" content="/favicon-512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="nestminds" />
+    <meta property="og:site_name" content="nestminds" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
