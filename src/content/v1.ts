@@ -8,7 +8,7 @@
 import { T, type Tri } from '../lib/i18n';
 
 export type NavItem = { label: Tri; href: string; newTab?: boolean };
-export type Card = { icon: string; title: Tri; text: Tri; featured?: boolean; img?: string };
+export type Card = { icon: string; title: Tri; text: Tri; featured?: boolean; img?: string; imgSmall?: string; imgFull?: string };
 export type SelectOption = { value: string; t: Tri };
 export type FormField =
   | { kind: 'text' | 'email' | 'tel'; name: string; label: Tri; required?: boolean }
@@ -453,7 +453,7 @@ export const international = {
     title: T('Como podemos ajudar', 'How we can support you', 'Cómo podemos ayudarte'),
     items: [
       {
-        icon: 'adult',
+        icon: 'adult', imgSmall: '/especialidades/adultos-500.webp', imgFull: '/especialidades/adultos.webp',
         title: T('Adultos', 'Adults', 'Adultos'),
         text: T(
           'Bem-estar emocional, ansiedade, stress, relações e transições de vida.',
@@ -462,7 +462,7 @@ export const international = {
         ),
       },
       {
-        icon: 'child',
+        icon: 'child', imgSmall: '/especialidades/adolescencia-500.webp', imgFull: '/especialidades/adolescencia.webp',
         title: T('Crianças e adolescentes', 'Children & adolescents', 'Niños y adolescentes'),
         text: T(
           'Desenvolvimento emocional, adaptação e apoio às famílias.',
@@ -471,7 +471,7 @@ export const international = {
         ),
       },
       {
-        icon: 'globe',
+        icon: 'globe', imgSmall: '/international-flip/living-abroad-600.webp', imgFull: '/international-flip/living-abroad.webp',
         title: T('Viver no estrangeiro', 'Living abroad', 'Vivir en el extranjero'),
         text: T(
           'Adaptação, transições culturais, solidão e sentido de pertença.',

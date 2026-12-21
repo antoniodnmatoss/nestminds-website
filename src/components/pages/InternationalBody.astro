@@ -6,6 +6,7 @@ import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import ContactForm from '../ContactForm.astro';
 import MapEmbed from '../MapEmbed.astro';
+import FlipCard from '../FlipCard.astro';
 import Icon from '../Icon.astro';
 import { settings } from '../../data/settings';
 import { international as c, common } from '../../content/v1';
@@ -40,13 +41,9 @@ const policyHref = localePath('privacidade', lang);
     <section id="therapy">
       <div class="container">
         <div class="section-head"><h2>{L(c.support.title)}</h2></div>
-        <div class="grid grid-3">
+        <div class="esp-grid">
           {c.support.items.map((it) => (
-            <article class="card">
-              <div class="card-icon"><Icon name={it.icon} /></div>
-              <h3>{L(it.title)}</h3>
-              <p>{L(it.text)}</p>
-            </article>
+            <FlipCard srcSmall={it.imgSmall} srcFull={it.imgFull} title={L(it.title)} text={L(it.text)} />
           ))}
         </div>
       </div>
