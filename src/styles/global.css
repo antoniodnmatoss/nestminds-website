@@ -94,12 +94,13 @@ section { padding: 72px 0; }
 /* Ação principal: branco sobre verde (#2C6E6E) — contraste ~5,89:1 */
 .btn-primary { background: var(--color-sage-dark); color: var(--color-white); border-color: var(--color-sage-dark); }
 .btn-primary:hover { background: var(--color-sage-darker); border-color: var(--color-sage-darker); }
-.btn-secondary { background: transparent; color: var(--color-sage-dark); border-color: var(--color-sage); }
-.btn-secondary:hover { background: var(--color-sage); color: var(--color-white); }
-.btn-on-sage { background: var(--color-white); color: var(--color-sage-dark); }
-.btn-on-sage:hover { background: var(--color-cream); }
-.btn-ghost-on-sage { background: transparent; color: var(--color-white); border-color: rgba(255,255,255,0.55); }
-.btn-ghost-on-sage:hover { background: rgba(255,255,255,0.12); }
+.btn-secondary { background: var(--color-terracotta); color: var(--color-white); border-color: var(--color-terracotta); }
+.btn-secondary:hover { background: var(--color-terracotta-dark); color: var(--color-white); border-color: var(--color-terracotta-dark); }
+/* Em fundo verde: principal (esquerda) branco, secundário (direita) laranja. */
+.btn-on-sage { background: var(--color-white); color: var(--color-sage-dark); border-color: var(--color-white); }
+.btn-on-sage:hover { background: var(--color-cream); border-color: var(--color-cream); }
+.btn-ghost-on-sage { background: var(--color-terracotta); color: var(--color-white); border-color: var(--color-terracotta); }
+.btn-ghost-on-sage:hover { background: var(--color-terracotta-dark); border-color: var(--color-terracotta-dark); }
 
 /* Header / nav */
 .site-header {

@@ -65,7 +65,7 @@ const policyHref = localePath('privacidade', lang);
               <div class="card-icon"><Icon name={it.icon} /></div>
               <h3>{L(it.title)} <span class="nav-ext" aria-hidden="true">↗</span></h3>
               <p>{L(it.text)}</p>
-              <span class="card-cta">{L(it.cta)} →</span>
+              <span class="card-cta">{L(it.cta)} <span class="cta-arrow" aria-hidden="true">→</span></span>
             </a>
           ))}
         </div>
@@ -145,7 +145,19 @@ const policyHref = localePath('privacidade', lang);
   /* Áreas de apoio — flip-cards (estilos no global.css) */
   .esp-links { margin-top: 24px; }
   .card-vertente { background: var(--color-sage-light); border-color: var(--color-sage); }
-  .card-cta { display: inline-block; margin-top: 12px; color: var(--color-sage-dark); font-weight: 600; }
+  /* Ícone laranja; em repouso o chip funde-se no card (sem caixa branca) e no
+     hover enche de laranja com o ícone branco. */
+  .card-vertente .card-icon {
+    background: transparent; color: var(--color-terracotta);
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+  }
+  .card-vertente:hover .card-icon { background: var(--color-terracotta); color: var(--color-white); transform: scale(1.05); }
+  .card-vertente h3 { color: var(--color-sage-dark); }
+  .card-vertente .nav-ext { color: var(--color-terracotta); opacity: 1; }
+  /* CTA como sinal de ação, em laranja, alinhado à direita; seta desliza no hover. */
+  .card-cta { display: block; text-align: right; margin-top: 12px; color: var(--color-terracotta-text); font-weight: 600; }
+  .card-cta .cta-arrow { display: inline-block; transition: transform var(--transition); }
+  .card-vertente:hover .card-cta .cta-arrow { transform: translateX(4px); }
 
   /* Sobre nós */
   .founder-layout { display: grid; gap: 36px; grid-template-columns: 1fr; align-items: start; }
