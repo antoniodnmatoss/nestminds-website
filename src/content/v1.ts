@@ -75,9 +75,9 @@ export const home = {
       'Psicología para distintas formas de sentir, pensar y vivir.',
     ),
     text: T(
-      'Acompanhamos crianças, adolescentes, adultos e casais em situações de ansiedade, mudança ou dificuldades nas relações. Dedicamos especial atenção à PHDA e ao autismo.',
-      'We support children, teenagers, adults and couples through change, anxiety and relationship difficulties. Our team has a particular focus on ADHD and autism.',
-      'Acompañamos a niños, adolescentes, adultos y parejas en momentos de cambio, ansiedad o dificultades en sus relaciones. Prestamos especial atención al TDAH y al autismo.',
+      'Acompanhamos crianças, adolescentes, adultos e casais em situações de ansiedade, mudança ou dificuldades nas relações. Dedicamos especial atenção à neurodivergência, nomeadamente PHDA e Autismo, com uma equipa especializada.',
+      'We support children, teenagers, adults and couples through change, anxiety and relationship difficulties. We pay special attention to neurodivergence, namely ADHD and autism, with a specialised team.',
+      'Acompañamos a niños, adolescentes, adultos y parejas en momentos de cambio, ansiedad o dificultades en sus relaciones. Prestamos especial atención a la neurodivergencia, en concreto TDAH y autismo, con un equipo especializado.',
     ),
     ctaPrimary: { label: T('Pedir uma consulta', 'Request an appointment', 'Solicitar una cita'), href: '#contacto' },
     ctaSecondary: { label: T('Ver áreas de apoio', 'Explore our services', 'Ver áreas de apoyo'), href: '#especialidades' },
@@ -91,23 +91,23 @@ export const home = {
         'Nestminds nació de la voluntad de construir un proyecto de psicología que valora la diversidad humana y respeta las distintas formas de pensar, sentir y vivir.',
       ),
       T(
-        'Com origem na experiência clínica da Inês na área da neurodivergência, reúne profissionais com uma visão comum: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito por cada pessoa.',
-        'Rooted in Inês’s clinical experience in neurodivergence, it brings together professionals who share one vision: a practice grounded in scientific knowledge, the therapeutic relationship and respect for each person.',
-        'Con origen en la experiencia clínica de Inês en la neurodivergencia, reúne a profesionales con una visión común: una práctica sustentada en el conocimiento científico, la relación terapéutica y el respeto por cada persona.',
+        'Com origem na experiência clínica da Inês na área da neurodivergência ao longo da vida, reúne profissionais com uma visão comum: uma prática sustentada pelo conhecimento científico, pela relação terapêutica e pelo respeito por cada pessoa.',
+        'Rooted in Inês’s clinical experience in neurodivergence across the lifespan, it brings together professionals who share one vision: a practice grounded in scientific knowledge, the therapeutic relationship and respect for each person.',
+        'Con origen en la experiencia clínica de Inês en la neurodivergencia a lo largo de la vida, reúne a profesionales con una visión común: una práctica sustentada en el conocimiento científico, la relación terapéutica y el respeto por cada persona.',
       ),
       T(
-        'A neurodivergência é um dos pilares da nossa identidade clínica, mas acompanhamos crianças, adolescentes e adultos perante diferentes desafios ao longo da vida.',
-        'Neurodivergence is one of the pillars of our clinical identity, but we support children, adolescents and adults through different challenges across life.',
-        'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero acompañamos a niños, adolescentes y adultos ante distintos desafíos a lo largo de la vida.',
+        'A neurodivergência é um dos pilares da nossa identidade clínica, mas acompanhamos crianças, adolescentes e adultos perante diferentes desafios ao longo da vida, sempre com um olhar atento à individualidade de cada um.',
+        'Neurodivergence is one of the pillars of our clinical identity, but we support children, adolescents and adults through different challenges across life, always with close attention to each person’s individuality.',
+        'La neurodivergencia es uno de los pilares de nuestra identidad clínica, pero acompañamos a niños, adolescentes y adultos ante distintos desafíos a lo largo de la vida, siempre con una mirada atenta a la individualidad de cada uno.',
       ),
     ] as Tri[],
     // Frase de localização com "nestspaces" como ligação (prefixo + link + sufixo).
     location: {
       prefix: T('Estamos no', 'We’re based at', 'Estamos en'),
       suffix: T(
-        ', no Lumiar, em Lisboa, e também fazemos consultas online.',
-        ', in Lumiar, Lisbon, and we also offer online sessions.',
-        ', en Lumiar, Lisboa, y también hacemos consultas en línea.',
+        ', no Lumiar, em Lisboa, e também fazemos consultas online para todo o mundo.',
+        ', in Lumiar, Lisbon, and we also offer online sessions worldwide.',
+        ', en Lumiar, Lisboa, y también hacemos consultas en línea para todo el mundo.',
       ),
     },
     // Frase-manifesto destacada (laranja).
@@ -118,16 +118,16 @@ export const home = {
     ),
     founder: {
       // Legenda com o nome como ligação ao LinkedIn (item ajustado por António).
-      captionPrefix: T('Dra. ', 'Dr ', 'Dra. '),
+      captionPrefix: T('', '', ''),
       name: 'Inês Teixeira de Matos',
-      captionSuffix: T(', a nossa fundadora.', ', our founder.', ', nuestra fundadora.'),
+      captionSuffix: T(', Psicóloga, a nossa fundadora.', ', Psychologist, our founder.', ', Psicóloga, nuestra fundadora.'),
       linkedin: 'https://www.linkedin.com/in/inesmatospe/',
     },
   },
   especialidades: {
     title: T('Especialidades e serviços', 'Specialties & services', 'Especialidades y servicios'),
     intro: T(
-      'A neurodivergência é uma área de especial dedicação da nestminds. Acompanhamos também crianças, adolescentes e adultos com outras necessidades de saúde psicológica, e desenvolvemos serviços para empresas e para a comunidade internacional.',
+      'A neurodivergência é uma área de especial dedicação na nestminds. Acompanhamos também crianças, adolescentes e adultos com outras necessidades de saúde psicológica, e desenvolvemos serviços para empresas e para a comunidade internacional.',
       'Neurodivergence is an area of special dedication at nestminds. We also support children, adolescents and adults with other psychological-health needs, and we develop services for companies and for the international community.',
       'La neurodivergencia es un área de especial dedicación en nestminds. También acompañamos a niños, adolescentes y adultos con otras necesidades de salud psicológica, y desarrollamos servicios para empresas y para la comunidad internacional.',
     ),
@@ -155,9 +155,9 @@ export const home = {
         icon: 'child', img: 'infancia',
         title: T('Infância', 'Childhood', 'Infancia'),
         text: T(
-          'Apoio ao desenvolvimento emocional e psicológico das crianças, em articulação com as famílias quando adequado.',
-          'Support for children’s emotional and psychological development, working with families when appropriate.',
-          'Apoyo al desarrollo emocional y psicológico de los niños, en coordinación con las familias cuando es adecuado.',
+          'Apoio ao desenvolvimento emocional e psicológico das crianças, articulando com todo o sistema da criança.',
+          'Support for children’s emotional and psychological development, working with the child’s whole support system.',
+          'Apoyo al desarrollo emocional y psicológico de los niños, coordinándonos con todo el sistema del niño.',
         ),
       },
       {
@@ -212,7 +212,7 @@ export const home = {
     ],
   },
   contacto: {
-    title: T('Vamos conversar.', 'Let’s talk.', 'Hablemos.'),
+    title: T('Vamos conversar', 'Let’s talk', 'Hablemos'),
     text: T(
       'Para marcar uma consulta ou esclarecer uma dúvida, envia-nos uma mensagem.',
       'To book a session or ask a question, send us a message.',
@@ -228,7 +228,7 @@ export const home = {
     whatsappLabel: T('WhatsApp', 'WhatsApp', 'WhatsApp'),
     phoneLabel: T('Telefone', 'Phone', 'Teléfono'),
     emailLabel: T('E-mail', 'Email', 'Correo'),
-    onlineLabel: T('Consultas online', 'Online sessions', 'Consultas en línea'),
+    onlineLabel: T('Consultas', 'Sessions', 'Consultas'),
     onlineValue: T('Mediante marcação e disponibilidade', 'By appointment, subject to availability', 'Mediante cita y disponibilidad'),
     mapsCta: T('Ver no Google Maps ↗', 'View on Google Maps ↗', 'Ver en Google Maps ↗'),
     sensitive: T(
@@ -279,9 +279,9 @@ export const corporate = {
   hero: {
     eyebrow: T('nestminds Corporate', 'nestminds Corporate', 'nestminds Corporate'),
     h1: T(
-      'Saúde mental para equipas e organizações.',
-      'Mental health for teams and organisations.',
-      'Salud mental para equipos y organizaciones.',
+      'Saúde mental para equipas e organizações',
+      'Mental health for teams and organisations',
+      'Salud mental para equipos y organizaciones',
     ),
     text: T(
       'Formação e soluções de bem-estar psicológico desenvolvidas por profissionais de psicologia, pensadas para as necessidades reais de cada organização.',
@@ -368,9 +368,9 @@ export const corporate = {
     title: T('Quem somos', 'Who we are', 'Quiénes somos'),
     paras: [
       T(
-        'A nestminds é um projeto de psicologia criado pela Inês, dedicado ao acompanhamento psicológico e a iniciativas de saúde psicológica.',
-        'Nestminds is a psychology project created by Inês, dedicated to psychological care and mental-health initiatives.',
-        'Nestminds es un proyecto de psicología creado por Inês, dedicado al acompañamiento psicológico y a iniciativas de salud psicológica.',
+        'A nestminds é um projeto criado por Inês Teixeira de Matos, Psicóloga e com experiência também no apoio psicológico em contexto corporativo.',
+        'Nestminds is a project created by Inês Teixeira de Matos, a psychologist with experience also in psychological support in corporate settings.',
+        'Nestminds es un proyecto creado por Inês Teixeira de Matos, psicóloga y con experiencia también en el apoyo psicológico en contexto corporativo.',
       ),
       T(
         'Aplicamos conhecimento psicológico ao contexto organizacional, com formação e programas pensados para as pessoas que fazem cada empresa.',
@@ -456,6 +456,15 @@ export const international = {
   support: {
     title: T('Como podemos ajudar', 'How we can support you', 'Cómo podemos ayudarte'),
     items: [
+      {
+        icon: 'brain', imgSmall: '/international-flip/neurodivergencia-600.webp', imgFull: '/international-flip/neurodivergencia.webp',
+        title: T('Neurodivergência', 'Neurodivergence', 'Neurodivergencia'),
+        text: T(
+          'Avaliação e acompanhamento em PHDA e autismo, com uma equipa especializada.',
+          'Assessment and support for ADHD and autism, with a specialised team.',
+          'Evaluación y acompañamiento en TDAH y autismo, con un equipo especializado.',
+        ),
+      },
       {
         icon: 'adult', imgSmall: '/especialidades/adultos-500.webp', imgFull: '/especialidades/adultos.webp',
         title: T('Adultos', 'Adults', 'Adultos'),
@@ -546,7 +555,7 @@ export const international = {
     whatsappLabel: T('WhatsApp', 'WhatsApp', 'WhatsApp'),
     phoneLabel: T('Telefone', 'Phone', 'Teléfono'),
     emailLabel: T('E-mail', 'Email', 'Correo'),
-    onlineLabel: T('Online', 'Online', 'En línea'),
+    onlineLabel: T('Consultas', 'Sessions', 'Consultas'),
     onlineValue: T('Mediante marcação e disponibilidade', 'By appointment, subject to availability', 'Mediante cita y disponibilidad'),
     mapsCta: T('Ver no Google Maps ↗', 'View on Google Maps ↗', 'Ver en Google Maps ↗'),
     sensitive: T(

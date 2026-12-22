@@ -9,13 +9,12 @@ const { lang, suffix } = Astro.props;
 const year = new Date().getFullYear();
 const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
 const tagline = T(
-  'Psicologia, neurodesenvolvimento e bem-estar. Uma marca PsiNest, Lda.',
-  'Psychology, neurodevelopment and wellbeing. A PsiNest, Lda brand.',
-  'Psicología, neurodesarrollo y bienestar. Una marca PsiNest, Lda.',
+  'Psicologia, Neurodesenvolvimento e Bem-Estar. Uma marca PsiNest, Lda.',
+  'Psychology, Neurodevelopment and Wellbeing. A PsiNest, Lda brand.',
+  'Psicología, Neurodesarrollo y Bienestar. Una marca PsiNest, Lda.',
 );
 const contactTitle = T('Contacto', 'Contact', 'Contacto');
 const privacy = T('Política de privacidade', 'Privacy policy', 'Política de privacidad');
-const complaints = T('Livro de Reclamações', 'Complaints Book', 'Libro de Reclamaciones');
 ---
 <footer class="site-footer">
   <div class="container">
@@ -42,7 +41,6 @@ const complaints = T('Livro de Reclamações', 'Complaints Book', 'Libro de Recl
     <div class="footer-bottom">
       <span>© {year} {settings.legalEntity}</span>
       <a href={localePath('privacidade', lang)}>{L(privacy)}</a>
-      <a href={settings.livroReclamacoesUrl} target="_blank" rel="noopener noreferrer">{L(complaints)} ↗</a>
     </div>
   </div>
 </footer>
