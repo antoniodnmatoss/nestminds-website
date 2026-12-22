@@ -7,7 +7,8 @@ const { srcSmall, srcFull, title, text } = Astro.props;
 <div class="esp-card" tabindex="0">
   <div class="flip-in">
     <div class="face front">
-      <img src={srcSmall} srcset={`${srcSmall} 1x, ${srcFull} 2x`} loading="lazy" alt="" />
+      <img src={srcSmall} srcset={`${srcSmall} 560w, ${srcFull} 820w`}
+           sizes="(min-width:900px) 360px, (min-width:620px) 46vw, 90vw" loading="lazy" alt="" />
       <span class="front-title">{title}</span>
     </div>
     <div class="face back">
