@@ -34,7 +34,10 @@ const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
       f.loading = 'lazy';
       f.referrerPolicy = 'no-referrer-when-downgrade';
       f.setAttribute('allowfullscreen', '');
-      f.addEventListener('load', () => el.classList.add('is-ready'));
+      // Estilos aplicados aqui (não via <style>): o CSS isolado do Astro não
+      // alcança elementos criados por JS, pois não têm o atributo de scope.
+      f.style.cssText = 'width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .4s ease';
+      f.addEventListener('load', () => { f.style.opacity = '1'; });
       el.innerHTML = '';
       el.appendChild(f);
     });
@@ -57,8 +60,6 @@ const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
     position: relative; height: 280px; border: 1px solid var(--color-border);
     border-radius: var(--radius); overflow: hidden; background: var(--color-sage-light);
   }
-  .map-embed iframe { width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .4s ease; }
-  .map-embed.is-ready iframe { opacity: 1; }
   .map-ph { position: absolute; inset: 0; background: var(--color-sage-light); }
   .map-open { display: inline-block; margin-top: 10px; color: var(--color-sage-dark); font-weight: 600; text-decoration: none; }
 </style>
