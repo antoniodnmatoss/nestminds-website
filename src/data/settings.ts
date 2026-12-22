@@ -46,7 +46,7 @@ export const settings = {
   // Enquanto for null, NENHUM script de analytics é carregado e o banner de
   // cookies não aparece — o site comporta-se exatamente como hoje.
   // Mesmo padrão do web3formsKey: a chave entra quando existir.
-  ga4Id: null as string | null,
+  ga4Id: 'G-37P4GGVBBS' as string | null,
 
   // --- Dados legais (POR CONFIRMAR) ---
   nipc: TODO,
