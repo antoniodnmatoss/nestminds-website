@@ -18,17 +18,26 @@ const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
 </div>
 <script>
   const boxes = document.querySelectorAll('.map-embed');
+  // Injeta o iframe só quando a thread principal está livre, para o scroll
+  // não engasgar com o JS pesado do Google Maps. O mapa aparece com fade.
+  const idle = (cb: () => void) =>
+    'requestIdleCallback' in window
+      ? (window as any).requestIdleCallback(cb, { timeout: 1200 })
+      : setTimeout(cb, 200);
   const load = (el: HTMLElement) => {
     if (el.dataset.loaded) return;
     el.dataset.loaded = '1';
-    const f = document.createElement('iframe');
-    f.src = el.dataset.src || '';
-    f.title = el.dataset.title || 'Google Maps';
-    f.loading = 'lazy';
-    f.referrerPolicy = 'no-referrer-when-downgrade';
-    f.setAttribute('allowfullscreen', '');
-    el.innerHTML = '';
-    el.appendChild(f);
+    idle(() => {
+      const f = document.createElement('iframe');
+      f.src = el.dataset.src || '';
+      f.title = el.dataset.title || 'Google Maps';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.setAttribute('allowfullscreen', '');
+      f.addEventListener('load', () => el.classList.add('is-ready'));
+      el.innerHTML = '';
+      el.appendChild(f);
+    });
   };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries, obs) => {
@@ -48,7 +57,8 @@ const L = (t: Parameters<typeof pick>[0]) => pick(t, lang);
     position: relative; height: 280px; border: 1px solid var(--color-border);
     border-radius: var(--radius); overflow: hidden; background: var(--color-sage-light);
   }
-  .map-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .4s ease; }
+  .map-embed.is-ready iframe { opacity: 1; }
   .map-ph { position: absolute; inset: 0; background: var(--color-sage-light); }
   .map-open { display: inline-block; margin-top: 10px; color: var(--color-sage-dark); font-weight: 600; text-decoration: none; }
 </style>
