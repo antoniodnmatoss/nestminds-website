@@ -6,6 +6,8 @@ import '../styles/global.css';
 import { settings } from '../data/settings';
 import { HTML_LANG, T, pick, type Lang } from '../lib/i18n';
 import { alternates, localePath, type Area } from '../lib/routes';
+import Analytics from '../components/Analytics.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 
 interface Props { lang: Lang; area: Area; title: string; description: string }
 const { lang, area, title, description } = Astro.props;
@@ -49,8 +51,9 @@ const skip = pick(T('Saltar para o conteúdo', 'Skip to content', 'Saltar al con
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
+    <Analytics />
   </head>
-  <body>
+  <body data-area={area || "home"} data-lang={lang}>
     <a class="skip-link" href="#main">{skip}</a>
     <slot />
     <a class="wa-float" href={settings.whatsappUrl} target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -88,6 +91,36 @@ const skip = pick(T('Saltar para o conteúdo', 'Skip to content', 'Saltar al con
           }
           if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
           n.parentNode?.replaceChild(frag, n);
+        });
+      })();
+    </script>
+    <ConsentBanner lang={lang} />
+    <script>
+      // --- Conversões de contacto -------------------------------------------
+      // Um único listener delegado cobre TODOS os CTAs de uma vez: o botão
+      // flutuante do WhatsApp, o rodapé, e os contactos dentro da home e da
+      // página international. Se amanhã se acrescentar outro link wa.me ou
+      // tel:, passa a ser medido sem tocar aqui.
+      //
+      // Privacidade: enviamos só o idioma e a área da página (home /
+      // international / corporate). NUNCA o conteúdo de campos, o número de
+      // telefone, nem nada que identifique a pessoa ou o motivo da procura —
+      // num site de psicologia o próprio motivo da visita é informação
+      // sensível.
+      (() => {
+        const meta = () => ({
+          lang: document.body.dataset.lang || 'pt',
+          area: document.body.dataset.area || 'home',
+        });
+        document.addEventListener('click', (e) => {
+          const t = e.target as HTMLElement | null;
+          const a = t && t.closest ? t.closest('a[href]') : null;
+          if (!a) return;
+          const href = a.getAttribute('href') || '';
+          const track = (window as any).nmTrack;
+          if (typeof track !== 'function') return;
+          if (href.includes('wa.me')) track('contact_whatsapp', meta());
+          else if (href.startsWith('tel:')) track('contact_phone', meta());
         });
       })();
     </script>

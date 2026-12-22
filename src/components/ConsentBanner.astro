@@ -1,0 +1,116 @@
+---
+// ==========================================================================
+// Banner de consentimento (RGPD), nos três idiomas.
+//
+// Trabalha em par com Analytics.astro: a tag já carregou com tudo negado,
+// este banner só faz o 'consent update'. Recusar é uma escolha de primeira
+// classe (mesmo peso visual que aceitar) — num site de psicologia, dar ao
+// visitante controlo claro vale mais do que uns pontos de taxa de aceitação.
+//
+// Só aparece se settings.ga4Id estiver preenchido e se ainda não houver
+// escolha guardada.
+// ==========================================================================
+import { settings } from '../data/settings';
+import { T, pick, type Lang } from '../lib/i18n';
+import { localePath } from '../lib/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const gaId = settings.ga4Id;
+const L = (t: ReturnType<typeof T>) => pick(t, lang);
+
+const txt = {
+  msg: T(
+    'Usamos cookies de estatística (Google Analytics) para perceber como o site é usado. Podes recusar — o site funciona exatamente na mesma.',
+    'We use analytics cookies (Google Analytics) to understand how the site is used. You can decline — the site works exactly the same.',
+    'Usamos cookies de estadística (Google Analytics) para entender cómo se usa el sitio. Puedes rechazarlas — el sitio funciona exactamente igual.',
+  ),
+  accept: T('Aceitar', 'Accept', 'Aceptar'),
+  reject: T('Recusar', 'Decline', 'Rechazar'),
+  more: T('Política de privacidade', 'Privacy policy', 'Política de privacidad'),
+  label: T('Aviso de cookies', 'Cookie notice', 'Aviso de cookies'),
+};
+const policyHref = localePath('privacidade', lang);
+---
+{gaId && (
+  <div class="nm-consent" id="nm-consent" role="region" aria-label={L(txt.label)} hidden>
+    <p class="nm-consent-msg">
+      {L(txt.msg)} <a href={policyHref}>{L(txt.more)}</a>.
+    </p>
+    <div class="nm-consent-actions">
+      <button type="button" class="btn nm-consent-reject" data-nm-consent="denied">{L(txt.reject)}</button>
+      <button type="button" class="btn btn-primary nm-consent-accept" data-nm-consent="granted">{L(txt.accept)}</button>
+    </div>
+  </div>
+)}
+
+{gaId && (
+  <script>
+    (() => {
+      const bar = document.getElementById('nm-consent');
+      if (!bar) return;
+      const KEY = 'nm-consent';
+
+      let stored: string | null = null;
+      try { stored = localStorage.getItem(KEY); } catch { /* bloqueado */ }
+
+      // Já escolheu antes: Analytics.astro já reaplicou a escolha, nada a fazer.
+      if (stored === 'granted' || stored === 'denied') return;
+      bar.hidden = false;
+
+      const choose = (value: 'granted' | 'denied') => {
+        try { localStorage.setItem(KEY, value); } catch { /* bloqueado */ }
+        const g = (window as any).gtag;
+        if (typeof g === 'function') {
+          g('consent', 'update', {
+            ad_storage: value,
+            ad_user_data: value,
+            ad_personalization: value,
+            analytics_storage: value,
+            functionality_storage: value,
+            personalization_storage: value,
+          });
+          if (value === 'granted') g('set', 'ads_data_redaction', false);
+        }
+        bar.hidden = true;
+      };
+
+      bar.querySelectorAll<HTMLButtonElement>('[data-nm-consent]').forEach((b) => {
+        b.addEventListener('click', () => choose(b.dataset.nmConsent as 'granted' | 'denied'));
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .nm-consent {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 400;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+    max-width: 920px; margin: 0 auto;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 16px 20px;
+  }
+  .nm-consent-msg {
+    margin: 0; flex: 1 1 320px;
+    font-size: 0.86rem; line-height: 1.5;
+    color: var(--color-charcoal-muted);
+  }
+  .nm-consent-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+  .nm-consent .btn { font-size: 0.86rem; padding: 9px 18px; }
+  .nm-consent-reject {
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    border-color: var(--color-border);
+  }
+  .nm-consent-reject:hover { background: var(--color-cream-dark); }
+  /* O botão flutuante do WhatsApp vive no canto inferior direito: no telemóvel
+     o banner empilha e subiria por cima dele, por isso abre espaço em baixo. */
+  @media (max-width: 640px) {
+    .nm-consent { bottom: 12px; left: 12px; right: 12px; padding: 14px 16px; }
+    .nm-consent-actions { width: 100%; }
+    .nm-consent-actions .btn { flex: 1 1 0; }
+  }
+</style>

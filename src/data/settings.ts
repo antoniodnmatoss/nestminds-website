@@ -41,6 +41,13 @@ export const settings = {
   // formulário mostra-se mas o envio real fica assinalado como pendente.
   web3formsKey: 'b7f747ca-f752-4c95-8323-4785d51d914e' as string | null,
 
+  // --- Medição (GA4 + Google Ads) ---
+  // Colar aqui o ID da propriedade GA4 do nestminds (formato G-XXXXXXXXXX).
+  // Enquanto for null, NENHUM script de analytics é carregado e o banner de
+  // cookies não aparece — o site comporta-se exatamente como hoje.
+  // Mesmo padrão do web3formsKey: a chave entra quando existir.
+  ga4Id: null as string | null,
+
   // --- Dados legais (POR CONFIRMAR) ---
   nipc: TODO,
   ersNumber: TODO,

@@ -35,7 +35,7 @@ const msgs = {
   )),
 };
 ---
-<form class="nm-form" data-demo={demo ? 'true' : 'false'} data-msgs={JSON.stringify(msgs)}
+<form class="nm-form" data-origin={origin} data-demo={demo ? 'true' : 'false'} data-msgs={JSON.stringify(msgs)}
       action="https://api.web3forms.com/submit" method="POST" novalidate>
   <input type="hidden" name="access_key" value={key ?? ''} />
   <input type="hidden" name="subject" value={subject} />
@@ -86,6 +86,20 @@ const msgs = {
       status.textContent = msg;
       status.style.color = ok ? 'var(--color-sage-dark)' : 'var(--color-terracotta-dark)';
     };
+    // Medição: 'form_start' no primeiro toque num campo (uma vez por
+    // formulário) permite ver quem começa e desiste. Sem conteúdo de campos.
+    const meta = () => ({
+      origin: f.dataset.origin || 'clinical',
+      lang: document.body.dataset.lang || 'pt',
+    });
+    let started = false;
+    f.addEventListener('input', () => {
+      if (started) return;
+      started = true;
+      const track = (window as any).nmTrack;
+      if (typeof track === 'function') track('form_start', meta());
+    }, { once: false });
+
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!f.checkValidity()) { f.reportValidity(); say(m.fill, false); return; }
@@ -96,7 +110,14 @@ const msgs = {
       try {
         const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
         const data = await res.json();
-        if (data.success) { f.reset(); say(m.sent, true); } else say(m.error, false);
+        if (data.success) {
+          f.reset();
+          say(m.sent, true);
+          // CONVERSÃO. Só aqui — nunca no clique do botão, nunca antes da
+          // resposta da API. Um 'submit' que falha não é um contacto.
+          const track = (window as any).nmTrack;
+          if (typeof track === 'function') track('contact_form_submit', meta());
+        } else say(m.error, false);
       } catch { say(m.error, false); } finally { btn.disabled = false; }
     });
   });

@@ -1,0 +1,77 @@
+---
+// ==========================================================================
+// Medição — GA4 com Consent Mode v2.
+//
+// Porquê Consent Mode e não um gate rígido:
+// no nestspaces o GA4 só carrega DEPOIS de aceitar cookies, e por isso ~68%
+// dos cliques pagos nunca foram medidos (56 cliques no Ads vs 18 sessões no
+// GA4, em 28 dias). Aqui a tag carrega sempre, mas com todo o armazenamento
+// NEGADO por defeito: envia pings sem cookies, pelo que a CONTAGEM DE EVENTOS
+// fica completa. Só os dados ao nível do utilizador (identidade, sessões,
+// remarketing) exigem o consentimento explícito.
+//
+// Nota honesta sobre limites: a modelação comportamental do GA4 só arranca
+// acima de ~1.000 eventos/dia sem consentimento — o nestminds vai estar muito
+// abaixo disso, por isso não contes com dados modelados. O ganho real é veres
+// os eventos todos em vez de um terço deles.
+//
+// Enquanto settings.ga4Id for null não é carregado absolutamente nada.
+// ==========================================================================
+import { settings } from '../data/settings';
+const gaId = settings.ga4Id;
+---
+{gaId && (
+  <>
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      // 1) Estado por defeito: tudo negado, ANTES de qualquer tag.
+      //    wait_for_update dá 500ms à escolha guardada antes de disparar.
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+
+      // Sem consentimento de publicidade, remove identificadores dos pedidos
+      // e passa o gclid pelo URL em vez de por cookie.
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+
+      // 2) Reaplicar a escolha anterior do visitante, se existir.
+      try {
+        var stored = localStorage.getItem('nm-consent');
+        if (stored === 'granted' || stored === 'denied') {
+          gtag('consent', 'update', {
+            ad_storage: stored,
+            ad_user_data: stored,
+            ad_personalization: stored,
+            analytics_storage: stored,
+            functionality_storage: stored,
+            personalization_storage: stored,
+          });
+          if (stored === 'granted') gtag('set', 'ads_data_redaction', false);
+        }
+      } catch (e) { /* localStorage bloqueado: fica em 'denied' */ }
+
+      // 3) Arranque do GA4. O GA4 anonimiza o IP por defeito na UE — não é
+      //    preciso (nem possível) passar anonymize_ip.
+      gtag('js', new Date());
+      gtag('config', gaId);
+
+      // 4) Helper global de eventos, usado pelo formulário e pelos CTAs.
+      //    Nunca enviar conteúdo de campos — ver nota de privacidade abaixo.
+      window.nmTrack = function (name, params) {
+        try { gtag('event', name, params || {}); } catch (e) {}
+      };
+    </script>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+  </>
+)}
